@@ -225,6 +225,16 @@
   @media (min-width:900px){ #rpanel .rnav{display:none} #rpanel .rscroll{padding-bottom:28px} }
   #rpanel .bad{color:#F3A9A0}
   #rpanel .rsearch{flex-direction:row!important}
+  #rpanel .pbox{cursor:pointer} #rpanel .pbox:hover,#rpanel .pbox:focus-visible{border-color:#C6A15B;outline:none} #rpanel .popen{font-size:12px;color:#E5C58B;margin-top:4px}
+  #rpanel .room h3 .pd{display:inline-block;margin-inline-end:6px} #rpanel .room h4{margin:18px 0 8px;font-size:15px;color:#E5C58B}
+  #rpanel .stbtns{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0} #rpanel .stbtns button{min-height:40px;border-radius:20px;border:1px solid #2A3A40;background:#16222A;color:#F1EDE4;padding:0 14px;font:600 13px 'IBM Plex Sans Arabic';cursor:pointer}
+  #rpanel .stbtns button.on{background:var(--s);color:#111A20;border-color:var(--s)}
+  #rpanel .kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+  #rpanel .kcol{background:#16222A;border:1px solid #2A3A40;border-radius:14px;padding:8px;min-width:200px} #rpanel .khead{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+  #rpanel .khead span{background:#1D2A30;border-radius:8px;padding:0 7px;font-size:12px} #rpanel .kcard{background:#1D2A30;border:1px solid #2A3A40;border-radius:10px;padding:8px;margin-top:6px;font-size:13px;line-height:1.6}
+  #rpanel .kres{white-space:pre-wrap;font-size:12.5px;max-height:240px;overflow:auto}
+  #rpanel .mchk{flex-direction:row!important;align-items:center;gap:8px;font-size:14px;color:#F1EDE4;flex:1} #rpanel .mchk input{width:20px!important;min-height:20px!important;height:20px} #rpanel .mdone{text-decoration:line-through;opacity:.6}
+  #rpanel .close{border-color:#33414F;background:#25303D} #rpanel .ach{background:#1D2A30;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.7} #rpanel .rk{font-size:12px;color:#E5C58B;margin-top:6px}
   #rpanel .plan{border-color:#6b5a32;background:linear-gradient(0deg,#1D2A30,#1D2A30)} #rpanel .prio{margin:4px 0 8px;padding-inline-start:22px;line-height:1.9;font-size:14.5px}
   #rpanel .okline{color:#7FD19B;font-weight:600;margin:6px 0 0}
   #rpanel .fstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0}
@@ -282,7 +292,7 @@
 <div id="scene"></div>
 <div id="labels"></div>
 <div class="bar">
-  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.2</small></div>
+  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.3</small></div>
   <button class="btn on" id="bMajlis">المجلس</button>
   <button class="btn" id="bCoffee">قهوة المغرب</button>
   <button class="btn" id="bTop">منظر علوي</button>
@@ -792,7 +802,7 @@ const roznaChars=[roznaSteven];
 const FN_URL='https://upmvonycmyqnuaswjojs.supabase.co/functions/v1/rozna';
 const MEMBERS=['michael','jennifer','christina','matthew','elizabeth'];
 const P_COL={green:'#3cb371',yellow:'#e0b13b',red:'#d9534f',blue:'#7aa6d6'}, P_LBL={green:'على المسار',yellow:'يحتاج دفعة',red:'متعثر',blue:'فكرة'};
-let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null, rq='', assignOpen=false, planEdit=false, finOpen=null, confirmDel=null, sim={p:'5',n:'50',f:'100',v:'1'};
+let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null, rq='', assignOpen=false, planEdit=false, finOpen=null, confirmDel=null, projOpen=null, closeFix=false, sim={p:'5',n:'50',f:'100',v:'1'};
 const MEM_NAME={michael:'مايكل',jennifer:'جنيفر',christina:'كرستينا',matthew:'ماثيو',elizabeth:'إليزابيث'};
 const ASK_ST={approved:'✅ وافقت',rejected:'❌ رفضت',noted:'📝 ملاحظتك',changes:'✏️ طلبت تعديل',deferred:'⏸️ أجّلت',clarify:'❓ طلبت توضيح'};
 const NEED_NOTE={noted:'اكتب ملاحظتك…',changes:'وش التعديل المطلوب؟',clarify:'وش اللي تبي توضيحه؟'};
@@ -910,10 +920,10 @@ function projectsHTML(){
   const ps=RS.projects||[]; if(!ps.length) return '';
   return `<section class="rcard" id="r-projects"><h3>📁 حالة المشاريع</h3><div class="pgrid">
     ${ps.map(p=>{ const ts=(RS.tasks||[]).filter(t=>t.project===p.id), open=ts.filter(t=>!CLOSED.includes(t.status)).length, bl=ts.filter(t=>t.status==='blocked').length;
-      return `<div class="pbox"><div class="pn"><span class="pd" style="background:${P_COL[p.status]||'#A2B1B3'}"></span><b>${esc(p.name)}</b></div>
+      return `<div class="pbox" role="button" tabindex="0" data-proj="${esc(p.id)}" aria-label="افتح غرفة ${esc(p.name)}"><div class="pn"><span class="pd" style="background:${P_COL[p.status]||'#A2B1B3'}"></span><b>${esc(p.name)}</b></div>
       <div class="rmeta">${P_LBL[p.status]||'—'} · ${open} مفتوحة${bl?` · ⛔ ${bl} متعثرة`:''}</div>
       ${p.description?`<div class="pdesc">${esc(p.description)}</div>`:''}
-      ${safeUrl(p.link)?`<a href="${esc(p.link)}" target="_blank" rel="noopener">🔗 افتح</a>`:''}</div>`; }).join('')}
+      <span class="popen">افتح الغرفة ←</span></div>`; }).join('')}
   </div></section>`;
 }
 function teamHTML(){
@@ -1055,6 +1065,77 @@ function bindExtra(){
   rp.querySelectorAll('[data-rclose]').forEach(b=>b.onclick=()=>{ busy(b); refresh({action:'risk_close',id:+b.dataset.rclose}); });
   rp.querySelectorAll('.sm').forEach(i=>i.oninput=()=>{ sim={p:v('#sm-p'),n:v('#sm-n'),f:v('#sm-f'),v:v('#sm-v')}; $('#sm-out').innerHTML=simOut(); });
 }
+const COLS=[['📌 مقترحة ومكلّفة',['proposed','new']],['⏳ شغالة',['doing','changes']],['👀 تحت المراجعة',['review']],['⛔ متعثرة',['blocked']],['✅ خلصت',['done']]];
+const ST_BTN=[['green','على المسار'],['yellow','يحتاج دفعة'],['red','متعثر'],['blue','فكرة']];
+const sameDay=(iso)=>iso&&musDay(iso)===musToday();
+function roomHTML(id){
+  const p=RS.projects.find(x=>x.id===id); if(!p) return '';
+  const T=(RS.tasks||[]).filter(t=>t.project===id), A=(RS.asks||[]).filter(a=>a.project===id&&a.status==='pending');
+  const Rk=(RS.risks||[]).filter(r=>r.project===id&&r.status==='open'), M=(RS.milestones||[]).filter(m=>m.project===id);
+  const F=(RS.finance||[]).filter(e=>e.project===id), inc=F.filter(e=>e.kind==='income').reduce((a,e)=>a+ +e.amount,0), exp=F.filter(e=>e.kind==='expense').reduce((a,e)=>a+ +e.amount,0);
+  const done=T.filter(t=>t.status==='done').sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+  const card=t=>`<div class="kcard"><div>${esc(t.text.length>140?t.text.slice(0,140)+'…':t.text)}</div><div class="rmeta">${MEM_NAME[t.member]||'—'}${t.due?' · 📅 '+t.due:''}${t.status==='changes'?' · ✏️ مطلوب تعديل':''}</div>${t.blocker?`<div class="rmeta warnt">العائق: ${esc(t.blocker)}</div>`:''}${t.status==='done'&&t.result?`<details class="adet"><summary>المخرج</summary><div class="kres">${esc(t.result.slice(0,1500))}${t.result.length>1500?'…':''}</div></details>`:''}${safeUrl((t.evidence||'').trim().split(/\s/)[0])?`<a class="alink" href="${esc(t.evidence.trim().split(/\s/)[0])}" target="_blank" rel="noopener">🔗 الدليل</a>`:''}</div>`;
+  return `<section class="rcard room" id="r-room"><button class="linkb" id="rm-back">→ رجوع للوحة</button>
+    <div class="rtitle"><h3><span class="pd" style="background:${P_COL[p.status]||'#A2B1B3'}"></span> ${esc(p.name)}</h3>${safeUrl(p.link)?`<a class="alink" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 افتح المشروع</a>`:''}</div>
+    ${p.description?`<p class="pdesc">${esc(p.description)}</p>`:''}${p.owners?`<div class="rmeta">الفريق: ${esc(p.owners)}</div>`:''}
+    <div class="stbtns" role="group" aria-label="حالة المشروع">${ST_BTN.map(([k,l])=>`<button data-pst="${k}" class="${p.status===k?'on':''}" style="--s:${P_COL[k]}">${l}</button>`).join('')}</div>
+    <div class="fstats"><div><span>مفتوحة</span><b>${T.filter(t=>!CLOSED.includes(t.status)).length}</b></div><div><span>خلصت</span><b class="g">${done.length}</b></div><div><span>متعثرة</span><b class="r">${T.filter(t=>t.status==='blocked').length}</b></div><div><span>تنتظر قرارك</span><b>${A.length}</b></div><div><span>مخاطر مفتوحة</span><b>${Rk.length}</b></div><div><span>الصافي (آخر 3 شهور)</span><b>${F.length?OMR(inc-exp):'—'}</b></div></div>
+    <h4>المهام</h4><div class="kanban">${COLS.map(([n,ss])=>{ const L=(n.startsWith('✅')?done.slice(0,8):T.filter(t=>ss.includes(t.status))); return `<div class="kcol"><div class="khead">${n} <span>${n.startsWith('✅')?done.length:L.length}</span></div>${L.map(card).join('')||'<p class="empty">—</p>'}</div>`; }).join('')}</div>
+    <h4>المراحل</h4>${M.map(m=>`<div class="frow"><label class="mchk"><input type="checkbox" data-ms="${m.id}" ${m.done?'checked':''}> <span class="${m.done?'mdone':''}">${esc(m.title)}</span></label><span class="rmeta">${m.due?'📅 '+m.due:''}</span><button class="mini" data-msdel="${m.id}" aria-label="حذف المرحلة">✕</button></div>`).join('')||'<p class="empty">ما فيه مراحل لين الحين.</p>'}
+    <div class="fgrid"><label>مرحلة جديدة<input id="ms-t" placeholder="مثال: نسخة تجريبية داخلية"></label><label>الموعد<input id="ms-d" type="date"></label></div><div class="btns"><button class="ok" id="ms-go">أضف المرحلة</button></div>
+    ${A.length?`<h4>تنتظر قرارك</h4>${A.map(a=>`<div class="frow"><span class="fn">${esc(a.body)}</span></div>`).join('')}<button class="linkb" id="rm-asks">روح لصندوق الاعتمادات ←</button>`:''}
+    ${Rk.length?`<h4>المخاطر</h4>${Rk.map(r=>`<div class="frow"><span class="pri" style="--p:${r.level==='عالي'?'#E8A39A':r.level==='متوسط'?'#E5C58B':'#8FC1F0'}">${esc(r.level)}</span><span class="fn">${esc(r.title)}</span></div>`).join('')}`:''}
+    <h4>سجل التحديثات</h4>${done.slice(0,10).map(t=>`<div class="frow"><span class="rmeta">${t.updated_at?musDay(t.updated_at):''}</span><span class="fn">✅ ${MEM_NAME[t.member]||''}: ${esc(t.text.length>110?t.text.slice(0,110)+'…':t.text)}</span></div>`).join('')||'<p class="empty">ما فيه تحديثات موثقة لين الحين.</p>'}
+    <h4>طلب تحديث من الفريق</h4><textarea id="pu-n" rows="2" placeholder="اختياري: وش تبي تعرف عن المشروع؟"></textarea><div class="btns"><button class="ok" id="pu-go">أرسل لستيفن</button></div>
+  </section>`;
+}
+function bindRoom(){
+  const $=s=>rp.querySelector(s); if(!$('#r-room')) return;
+  const busy=b=>{ b.disabled=true; b.textContent='…'; };
+  $('#rm-back').onclick=()=>{ projOpen=null; renderRozna(); rp.querySelector('#r-projects')?.scrollIntoView({block:'start'}); };
+  rp.querySelectorAll('[data-pst]').forEach(b=>b.onclick=()=>{ busy(b); refresh({action:'proj_status',id:projOpen,status:b.dataset.pst}); });
+  rp.querySelectorAll('[data-ms]').forEach(c=>c.onchange=()=>refresh({action:'ms_toggle',id:+c.dataset.ms,done:c.checked}));
+  rp.querySelectorAll('[data-msdel]').forEach(b=>b.onclick=()=>{ if(confirmDel===-b.dataset.msdel){ confirmDel=null; busy(b); refresh({action:'ms_del',id:+b.dataset.msdel}); } else { confirmDel=-b.dataset.msdel; b.textContent='متأكد؟'; } });
+  $('#ms-go').onclick=e=>{ const t=$('#ms-t').value.trim(); if(!t){ $('#ms-t').focus(); return; } busy(e.target); refresh({action:'ms_add',project:projOpen,title:t,due:$('#ms-d').value}); };
+  if($('#rm-asks')) $('#rm-asks').onclick=()=>{ projOpen=null; renderRozna(); rp.querySelector('#r-asks')?.scrollIntoView({block:'start'}); };
+  $('#pu-go').onclick=e=>{ busy(e.target); refresh({action:'proj_update',id:PNAME(projOpen)||projOpen,note:$('#pu-n').value}); };
+}
+function section(t,mark){ const i=t.indexOf(mark); if(i<0) return []; const lines=t.slice(i).split('\n'), HD=['☀️','☕','🌙','👤','⭐','🎯','🧭','⚖️','🏆','❓','⛔'];
+  const out=[]; const first=lines[0].split(':').slice(1).join(':').trim(); if(first) out.push(first);
+  for(const l of lines.slice(1)){ const x=l.trim(); if(!x){ if(out.length) break; continue; } if(HD.some(h=>x.startsWith(h))) break; if(x.startsWith('|')) continue; out.push(x.replace(/^[-•*\d.\s]+/,'')); }
+  return out.slice(0,4); }
+function closeHTML(){
+  const s=(RS.summaries||[]).find(x=>/^(☕|🌙)/u.test(String(x.body))&&sameDay(x.created_at));
+  const mh=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Muscat',hour:'2-digit',hour12:false});
+  if(!s && mh<17) return '';
+  const T=RS.tasks||[], today=musToday();
+  const dueT=T.filter(t=>t.due===today), dueDone=dueT.filter(t=>t.status==='done').length;
+  const doneToday=T.filter(t=>t.status==='done'&&sameDay(t.updated_at)), open=T.filter(t=>!CLOSED.includes(t.status));
+  const decT=RS.decisions.filter(d=>sameDay(d.created_at)).length, expT=(RS.finance||[]).filter(e=>e.kind==='expense'&&e.on_date===today).reduce((a,e)=>a+ +e.amount,0);
+  const hi=(RS.risks||[]).filter(r=>r.status==='open'&&r.level==='عالي');
+  const ach=s?section(s.body,'🏆'):[], nxt=s?section(s.body,'🧭'):[];
+  const mine=k=>RS.messages.some(m=>m.sender==='me'&&String(m.body).startsWith(k)&&sameDay(m.created_at));
+  const ok=mine('🌙 اعتمدت تقرير قهوة المغرب'), carried=mine('↪️ اعتمدت ترحيل');
+  return `<section class="rcard close" id="r-close"><div class="rtitle"><h3>🌙 إغلاق قهوة المغرب</h3><span class="rmeta">${s?'التقرير وصل '+fmtT(s.created_at):'التقرير لسا ما وصل (5:52 م)'}</span></div>
+    <div class="fstats"><div><span>المستحقة اليوم</span><b>${dueT.length?`${dueDone}/${dueT.length} · ${Math.round(dueDone/dueT.length*100)}%`:'ما فيه مستحقة'}</b></div><div><span>خلصت اليوم</span><b class="g">${doneToday.length}</b></div><div><span>مفتوحة</span><b>${open.length}</b></div><div><span>قرارات اليوم</span><b>${decT}</b></div><div><span>مصروفات اليوم</span><b>${expT?OMR(expT):'—'}</b></div><div><span>مخاطر عالية</span><b class="${hi.length?'r':''}">${hi.length}</b></div></div>
+    <div class="ach"><div class="rk">🏆 إنجاز اليوم</div>${ach.length?ach.map(x=>`<div>${esc(x)}</div>`).join(''):doneToday[0]?`<div>${esc(doneToday[0].text)} — ${MEM_NAME[doneToday[0].member]||''}</div>`:'<div class="rmeta">ما فيه إنجاز موثق اليوم.</div>'}</div>
+    ${nxt.length?`<div class="rk">🧭 بكرة</div><ol class="prio">${nxt.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+    ${ok?'<p class="okline">✅ اعتمدت تقرير اليوم.</p>':''}${carried?'<p class="okline">↪️ اعتمدت ترحيل المهام.</p>':''}
+    <div class="btns">${ok?'':`<button class="ok" id="cl-ok" ${s?'':'disabled'}>✓ اعتماد تقرير اليوم</button>`}<button id="cl-fix" ${s?'':'disabled'}>✏️ طلب تصحيح</button>${carried?'':`<button id="cl-carry" ${open.length?'':'disabled'}>↪️ ترحيل المفتوحة لبكرة</button>`}<button id="cl-new">📌 تكليف جديد</button><button id="cl-exp" ${s?'':'disabled'}>⬇️ تصدير التقرير</button></div>
+    ${closeFix?`<textarea id="cl-note" rows="2" placeholder="وش اللي يحتاج تصحيح في التقرير؟"></textarea><div class="btns"><button class="ok" id="cl-send">أرسل التصحيح</button></div>`:''}
+  </section>`;
+}
+function bindClose(){
+  const $=s=>rp.querySelector(s); if(!$('#r-close')) return;
+  const busy=b=>{ b.disabled=true; b.textContent='…'; };
+  if($('#cl-ok')) $('#cl-ok').onclick=e=>{ busy(e.target); refresh({action:'close',verdict:'approve'}); };
+  $('#cl-fix').onclick=()=>{ closeFix=!closeFix; renderRozna(); $('#cl-note')?.focus(); };
+  if($('#cl-send')) $('#cl-send').onclick=e=>{ const n=$('#cl-note').value.trim(); if(!n){ $('#cl-note').focus(); return; } busy(e.target); closeFix=false; refresh({action:'close',verdict:'fix',note:n}); };
+  if($('#cl-carry')) $('#cl-carry').onclick=e=>{ busy(e.target); refresh({action:'close',verdict:'carry'}); };
+  $('#cl-new').onclick=()=>{ assignOpen=true; renderRozna(); rp.querySelector('.rscroll').scrollTop=0; $('#at')?.focus(); };
+  $('#cl-exp').onclick=()=>{ const s=(RS.summaries||[]).find(x=>/^(☕|🌙)/u.test(String(x.body))&&sameDay(x.created_at)); if(!s) return;
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([s.body],{type:'text/plain;charset=utf-8'})); a.download=`قهوة-المغرب-${musToday()}.txt`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+}
 function renderRozna(){
   if(!getPin()||rErr==='bad_pin'||rErr==='need_pin'){
     rp.innerHTML=`<div class="rwrap">${headHTML()}<div class="login"><h3>🔒 الرقم السري</h3><p>اكتب رقم الروزنة. مرة وحدة بس لكل جهاز.</p>
@@ -1071,27 +1152,28 @@ function renderRozna(){
       <label class="rsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" aria-label="بحث شامل" placeholder="ابحث في المهام والقرارات والمشاريع…" value="${esc(rq)}"></label>
       <button class="rnew" id="rnew">+ تكليف جديد</button></div>
     ${ERRS[rErr]?`<p class="bad">${ERRS[rErr]}</p>`:''}
-    ${assignHTML()}${searchHTML()}${kpiHTML()}${planHTML()}
+    ${assignHTML()}${projOpen?roomHTML(projOpen):`${searchHTML()}${kpiHTML()}${planHTML()}${closeHTML()}
     <div class="rcols"><div class="rmain">${asksHTML()}${financeHTML()}${projectsHTML()}${risksHTML()}${stevenHTML()}</div>
-      <div class="rside">${labHTML()}${teamHTML()}${sideHTML()}</div></div>
+      <div class="rside">${labHTML()}${teamHTML()}${sideHTML()}</div></div>`}
   </div></div>
   <nav class="rnav" aria-label="أقسام الروزنة"><a href="#r-plan">اليوم</a><a href="#r-asks">القرارات</a><a href="#r-fin">المالية</a><a href="#r-projects">المشاريع</a><a href="#r-steven">ستيفن</a></nav>`;
   bindHead();
   const sc=rp.querySelector('.rscroll'); if(keep!=null) sc.scrollTop=keep;
-  rp.querySelectorAll('.rnav a').forEach(a=>a.onclick=e=>{ e.preventDefault(); rp.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'}); });
-  const ta=rp.querySelector('#rtext'); ta.value=draft;
-  rp.querySelector('#rsend').onclick=async()=>{ const v=ta.value.trim(); if(!v){ ta.focus(); return; } rState='sending'; renderRozna(); await refresh({action:'send',text:v}); rState='idle'; rp.querySelector('#rtext').value=''; renderRozna(); };
+  rp.querySelectorAll('.rnav a').forEach(a=>a.onclick=e=>{ e.preventDefault(); if(projOpen){ projOpen=null; renderRozna(); } rp.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'}); });
+  const ta=rp.querySelector('#rtext'); if(ta) ta.value=draft;
+  if(ta) rp.querySelector('#rsend').onclick=async()=>{ const v=ta.value.trim(); if(!v){ ta.focus(); return; } rState='sending'; renderRozna(); await refresh({action:'send',text:v}); rState='idle'; rp.querySelector('#rtext').value=''; renderRozna(); };
   rp.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>refresh({action:'decision',id:+b.dataset.dd,status:'done'}));
   const sd=rp.querySelector('#rshowdone'); if(sd) sd.onclick=()=>{ showDone=!showDone; renderRozna(); };
-  const qi=rp.querySelector('#rq'); let qt; qi.oninput=()=>{ clearTimeout(qt); qt=setTimeout(()=>{ rq=qi.value; renderRozna(); const n=rp.querySelector('#rq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); },350); };
+  const qi=rp.querySelector('#rq'); let qt; if(qi) qi.oninput=()=>{ clearTimeout(qt); qt=setTimeout(()=>{ rq=qi.value; renderRozna(); const n=rp.querySelector('#rq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); },350); };
   rp.querySelector('#rnew').onclick=()=>{ assignOpen=!assignOpen; renderRozna(); if(assignOpen){ rp.querySelector('.rscroll').scrollTop=0; rp.querySelector('#at')?.focus(); } };
   if(assignOpen){ rp.querySelector('#acancel').onclick=()=>{ assignOpen=false; renderRozna(); };
     rp.querySelector('#asend').onclick=async()=>{ const g=id=>rp.querySelector(id).value.trim(); const t=g('#at'); if(!t){ rp.querySelector('#at').focus(); return; }
       const w=g('#aw'), p=g('#ap'); const txt=`📌 تكليف جديد\nالعضو: ${w?BY[w].name:'ستيفن يختار'}\nالمشروع: ${p?PNAME(p):'—'}\nالأولوية: ${g('#apr')}\nالمطلوب: ${t}\nالمخرج النهائي: ${g('#ao')||'—'}\nالموعد: ${g('#ad')||'—'}`;
       rp.querySelector('#asend').disabled=true; assignOpen=false; await refresh({action:'send',text:txt}); }; }
-  bindAsks(); bindExtra();
+  if(projOpen){ bindRoom(); } else { bindAsks(); bindExtra(); bindClose();
+    rp.querySelectorAll('[data-proj]').forEach(b=>{ const go=()=>{ projOpen=b.dataset.proj; renderRozna(); rp.querySelector('.rscroll').scrollTop=0; }; b.onclick=go; b.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; }); }
 }
-function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!assignOpen&&!planEdit&&!finOpen&&!document.activeElement?.matches?.('#rtext,#rq')) refresh(); },60000); }
+function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!assignOpen&&!planEdit&&!finOpen&&!closeFix&&!document.activeElement?.matches?.('#rtext,#rq')) refresh(); },60000); }
 function stopPoll(){ if(timer) clearInterval(timer); timer=null; }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&rp.classList.contains('open')&&getPin()) refresh(); });
 function openRozna(){ renderRozna(); rp.classList.add('open'); rOpen.classList.remove('show'); if(getPin()){ refresh(); startPoll(); } }

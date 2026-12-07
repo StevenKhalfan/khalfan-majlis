@@ -81,20 +81,42 @@ Deno.serve(async (req) => {
       if (body.verdict !== "approve" && !note) return json({ error: "empty" }, 400);
       await sb.from("messages").insert({ user_id: owner, sender: "me", body: text, kind: "order", handled: false });
     }
+    if (body.action === "ms_add") {
+      const title = str(body.title, 200), project = str(body.project, 40);
+      if (!title || !project) return json({ error: "empty" }, 400);
+      await sb.from("milestones").insert({ user_id: owner, project, title, due: day(body.due) });
+    }
+    if (body.action === "ms_toggle" && body.id) await sb.from("milestones").update({ done: !!body.done }).eq("id", body.id).eq("user_id", owner);
+    if (body.action === "ms_del" && body.id) await sb.from("milestones").delete().eq("id", body.id).eq("user_id", owner);
+    if (body.action === "proj_status" && body.id && ["green", "yellow", "red", "blue"].includes(body.status))
+      await sb.from("projects").update({ status: body.status }).eq("id", body.id).eq("user_id", owner);
+    if (body.action === "proj_update" && body.id) {
+      const p = str(body.id, 40), note = str(body.note, 1000);
+      await sb.from("messages").insert({ user_id: owner, sender: "me", kind: "order", handled: false, body: `📁 طلب تحديث لمشروع «${p}»${note ? `:\n${note}` : ""}` });
+    }
+    if (body.action === "close") {
+      const note = str(body.note, 2000), dt = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Muscat" });
+      const T: Record<string, string> = { approve: `🌙 اعتمدت تقرير قهوة المغرب (${dt})`, fix: `✏️ طلب تصحيح على تقرير قهوة المغرب (${dt})`, carry: `↪️ اعتمدت ترحيل المهام المفتوحة لبكرة (${dt})` };
+      if (!T[body.verdict]) return json({ error: "empty" }, 400);
+      if (body.verdict === "fix" && !note) return json({ error: "empty" }, 400);
+      await sb.from("messages").insert({ user_id: owner, sender: "me", kind: "order", handled: false, body: `${T[body.verdict]}${note ? `\n${note}` : ""}` });
+      if (body.verdict === "approve") await sb.from("decisions").insert({ user_id: owner, body: `اعتماد تقرير قهوة المغرب — ${dt}`, status: "done" });
+    }
     const since90 = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
 
-    const [msgs, decs, pend, upd, projs, tks, asks, fin, subs, risks, summ] = await Promise.all([
+    const [msgs, decs, pend, upd, projs, tks, asks, fin, subs, risks, summ, ms] = await Promise.all([
       sb.from("messages").select("id,sender,body,kind,created_at").eq("user_id", owner).in("sender", ["me", "steven"]).order("created_at", { ascending: false }).limit(60),
       sb.from("decisions").select("id,body,status,created_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(40),
       sb.from("messages").select("id", { count: "exact", head: true }).eq("user_id", owner).eq("kind", "order").eq("handled", false),
       sb.from("messages").select("body,created_at").eq("user_id", owner).eq("kind", "update").order("created_at", { ascending: false }).limit(1),
-      sb.from("projects").select("id,name,status,link,description").eq("user_id", owner).order("sort"),
-      sb.from("tasks").select("member,text,status,project,evidence,blocker,updated_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(400),
+      sb.from("projects").select("id,name,owners,status,link,description").eq("user_id", owner).order("sort"),
+      sb.from("tasks").select("member,text,status,project,evidence,blocker,updated_at,due,result").eq("user_id", owner).order("created_at", { ascending: false }).limit(400),
       sb.from("asks").select("id,body,project,member,link,status,answer,created_at,answered_at,priority,reason,recommendation,alternatives,cost,risks,due").eq("user_id", owner).order("created_at", { ascending: false }).limit(60),
       sb.from("finance_entries").select("id,kind,amount,project,note,on_date").eq("user_id", owner).gte("on_date", since90).order("on_date", { ascending: false }).limit(300),
       sb.from("subscriptions").select("id,name,project,amount,cycle,renew_date,status").eq("user_id", owner).eq("status", "active").order("renew_date", { ascending: true }),
       sb.from("risks").select("id,title,project,level,owner,action,status,created_at,closed_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(60),
-      sb.from("messages").select("body,created_at").eq("user_id", owner).eq("kind", "summary").order("created_at", { ascending: false }).limit(2),
+      sb.from("messages").select("body,created_at").eq("user_id", owner).eq("kind", "summary").order("created_at", { ascending: false }).limit(4),
+      sb.from("milestones").select("id,project,title,due,done").eq("user_id", owner).order("due", { ascending: true, nullsFirst: false }),
     ]);
     return json({
       messages: (msgs.data ?? []).reverse(),
@@ -108,6 +130,7 @@ Deno.serve(async (req) => {
       subs: subs.data ?? [],
       risks: risks.data ?? [],
       summaries: summ.data ?? [],
+      milestones: ms.data ?? [],
     });
   } catch (e) {
     return json({ error: String((e as Error).message).slice(0, 200) }, 500);
