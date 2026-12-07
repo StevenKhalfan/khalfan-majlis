@@ -140,6 +140,8 @@
   .ask .btns button{flex:1;min-height:36px;border-radius:10px;border:1px solid #e2d3b8;background:#fff;font:600 13px 'IBM Plex Sans Arabic';cursor:pointer}
   .ask .ok{background:#3cb371!important;color:#fff;border-color:#3cb371!important}
   .ask .no{color:#b03a2e}
+  .ask .pri{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--p);border-radius:8px;padding:1px 7px;margin-inline-end:6px;vertical-align:1px}
+  .adet{margin-top:5px;font-size:12.5px;color:#4a3a28} .adet summary{cursor:pointer;color:#8a5a12;font-weight:600} .adet div{margin-top:3px;line-height:1.5}
   .ask textarea{width:100%;margin-top:6px;border:1px solid #e2d3b8;border-radius:10px;padding:8px;font:14px 'IBM Plex Sans Arabic';box-sizing:border-box}
   .ask.answered{opacity:.6} .ask.answered .st{font-weight:700}
   .linkb{border:none;background:none;color:#8a5a12;font:600 12px 'IBM Plex Sans Arabic';padding:6px 0;cursor:pointer}
@@ -164,7 +166,7 @@
 <div id="scene"></div>
 <div id="labels"></div>
 <div class="bar">
-  <div class="brand">مجلس خلفان <small>المرحلة ١ • v6.4</small></div>
+  <div class="brand">مجلس خلفان <small>المرحلة ١ • v6.5</small></div>
   <button class="btn on" id="bMajlis">المجلس</button>
   <button class="btn" id="bCoffee">قهوة المغرب</button>
   <button class="btn" id="bTop">منظر علوي</button>
@@ -360,9 +362,10 @@ const ipad=rbox(0.42,0.02,0.56,0.03,mat(0x2a2a2a)); at(ipad,10.5+0.55,1.02,-4.5+
 const planner=rbox(0.36,0.05,0.48,0.02,mat(0x5a3820)); at(planner,10.5+0.55,1.03,5.6-1.3+0.1); planner.rotation.y=-0.2; majlis.add(planner);
 // لوحة المشاريع على الجدار
 const boardTex=canvasTex(1024,576,(g,w,h)=>{ g.fillStyle='#14202c'; g.fillRect(0,0,w,h); g.fillStyle='#E3A23B'; g.font='700 52px "IBM Plex Sans Arabic"'; g.textAlign='right'; g.direction='rtl'; g.fillText('لوحة المشاريع',w-40,70);
-  const rows=[['مختبر التداول','#4caf50',.6],['محل','#e0b13b',.45],['AI Minute','#e0b13b',.35],['مجلس خلفان 3D','#4caf50',.25],['الأكاديمية','#4caf50',.7],['مكتب ستيفن','#4caf50',.5],['Project X','#7aa6d6',.1]];
-  g.font='600 38px "IBM Plex Sans Arabic"';
-  rows.forEach(([n,c,p],i)=>{ const y=150+i*68; g.fillStyle=c; g.beginPath(); g.arc(w-60,y-12,14,0,7); g.fill(); g.fillStyle='#f3ead8'; g.fillText(n,w-95,y); g.fillStyle='rgba(255,255,255,.12)'; g.fillRect(60,y-30,420,24); g.fillStyle=c; g.fillRect(60,y-30,420*p,24); }); });
+  const rows=['⭐ مختبر التداول','محل','AI Minute','الأكاديمية','مجلس خلفان 3D','مكتب ستيفن','Explore Oman • Project X • Thor'];
+  g.font='600 36px "IBM Plex Sans Arabic"';
+  rows.forEach((n,i)=>{ const y=145+i*58; g.fillStyle='#E3A23B'; g.beginPath(); g.arc(w-60,y-12,9,0,7); g.fill(); g.fillStyle='#f3ead8'; g.fillText(n,w-90,y); });
+  g.fillStyle='rgba(243,234,216,.55)'; g.font='400 26px "IBM Plex Sans Arabic"'; g.fillText('الحالة الحقيقية والمهام المفتوحة في الروزنة 🔒',w-40,h-28); });
 const bFrame=box(4.5,2.6,0.08,mat(0x3a2716)); at(bFrame,0,3.2,-D/2+0.06); majlis.add(bFrame);
 const board=new THREE.Mesh(new THREE.PlaneGeometry(4.3,2.42),new THREE.MeshBasicMaterial({map:boardTex})); at(board,0,3.2,-D/2+0.11); majlis.add(board);
 
@@ -671,9 +674,12 @@ const roznaChars=[roznaSteven];
 const FN_URL='https://upmvonycmyqnuaswjojs.supabase.co/functions/v1/rozna';
 const MEMBERS=['michael','jennifer','christina','matthew','elizabeth'];
 const P_COL={green:'#3cb371',yellow:'#e0b13b',red:'#d9534f',blue:'#7aa6d6'}, P_LBL={green:'على المسار',yellow:'يحتاج دفعة',red:'متعثر',blue:'فكرة'};
-let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, timer=null;
+let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null;
 const MEM_NAME={michael:'مايكل',jennifer:'جنيفر',christina:'كرستينا',matthew:'ماثيو',elizabeth:'إليزابيث'};
-const ASK_ST={approved:'✅ وافقت',rejected:'❌ رفضت',noted:'📝 ملاحظتك'};
+const ASK_ST={approved:'✅ وافقت',rejected:'❌ رفضت',noted:'📝 ملاحظتك',changes:'✏️ طلبت تعديل',deferred:'⏸️ أجّلت',clarify:'❓ طلبت توضيح'};
+const NEED_NOTE={noted:'اكتب ملاحظتك…',changes:'وش التعديل المطلوب؟',clarify:'وش اللي تبي توضيحه؟'};
+const PRI={'عالية':'#d9534f','متوسطة':'#e0b13b','منخفضة':'#7aa6d6'};
+const CLOSED=['done','rejected','cancelled'];
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const getPin=()=>{ try{ return localStorage.getItem('rozna_pin')||''; }catch{ return ''; } };
@@ -690,7 +696,7 @@ async function refresh(body){
   else { rErr=''; RS=d; drawBoards(); }
   renderRozna();
 }
-function memberLines(m){ const ts=RS.tasks.filter(t=>t.member===m); const pick=s=>ts.filter(t=>t.status===s).map(t=>t.text); return {done:pick('done'),doing:pick('doing'),next:pick('new')}; }
+function memberLines(m){ const ts=RS.tasks.filter(t=>t.member===m); const pick=(...s)=>ts.filter(t=>s.includes(t.status)).map(t=>(t.status==='blocked'?'⛔ ':t.status==='review'?'👀 ':'')+t.text); return {done:pick('done'),doing:pick('doing','review','changes','blocked'),next:pick('new','proposed')}; }
 
 /* ---------- لوحات الجدران ---------- */
 const boardCanvas=document.createElement('canvas'); boardCanvas.width=1024; boardCanvas.height=640;
@@ -704,7 +710,7 @@ function drawBoards(){
   RS.projects.forEach((p,i)=>{ const col=i<5?0:1, row=i%5, x=w-36-col*490, y=135+row*98;
     g.fillStyle=P_COL[p.status]||'#999'; g.beginPath(); g.arc(x-14,y-11,13,0,7); g.fill();
     g.fillStyle='#f3ead8'; g.font='600 32px "IBM Plex Sans Arabic"'; g.fillText(p.name,x-40,y);
-    const open=RS.tasks.filter(t=>t.project===p.id&&t.status!=='done').length;
+    const open=RS.tasks.filter(t=>t.project===p.id&&!CLOSED.includes(t.status)).length;
     g.fillStyle='rgba(243,234,216,.6)'; g.font='400 24px "IBM Plex Sans Arabic"'; g.fillText(`${P_LBL[p.status]||''} • ${open} مفتوحة`,x-40,y+34); });
   boardT.needsUpdate=true;
   g=teamCanvas.getContext('2d');
@@ -734,20 +740,22 @@ function asksHTML(){
   const meta=a=>[pname(a.project),MEM_NAME[a.member]].filter(Boolean).join(' • ');
   const link=a=>safeUrl(a.link)?`<div><a href="${esc(a.link)}" target="_blank" rel="noopener">🔗 افتح</a></div>`:'';
   return `<details class="acard" open><summary>❓ ينتظر قرارك ${pend.length?`<span class="cnt">${pend.length}</span>`:''}</summary>
-    ${pend.map(a=>`<div class="ask" data-ask="${a.id}"><div>${esc(a.body)}</div><div class="meta">${esc(meta(a))}</div>${link(a)}
-      <div class="btns"><button class="ok" data-v="approved">✓ موافق</button><button class="no" data-v="rejected">✗ رفض</button><button data-v="note">📝 ملاحظة</button></div>
-      ${noteOpen===a.id?`<textarea rows="2" placeholder="اكتب ملاحظتك أو المعلومة المطلوبة…"></textarea><div class="btns"><button class="ok" data-v="noted">أرسل الملاحظة</button></div>`:''}</div>`).join('')||'<p class="empty">ما فيه شي ينتظرك الحين 👌</p>'}
+    ${pend.map(a=>`<div class="ask" data-ask="${a.id}"><div>${a.priority?`<span class="pri" style="--p:${PRI[a.priority]||'#999'}">${esc(a.priority)}</span>`:''}${esc(a.body)}</div><div class="meta">${esc(meta(a))}${a.due?' • 📅 '+esc(a.due):''}</div>${link(a)}
+      ${(a.reason||a.recommendation||a.alternatives||a.cost||a.risks)?`<details class="adet"><summary>التفاصيل</summary>${[['ليش يحتاج قرارك',a.reason],['التوصية',a.recommendation],['البدائل',a.alternatives],['التكلفة',a.cost],['المخاطر',a.risks]].filter(x=>x[1]).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</details>`:''}
+      <div class="btns"><button class="ok" data-v="approved">✓ موافق</button><button class="no" data-v="rejected">✗ رفض</button><button data-v="more">⋯ خيارات</button></div>
+      ${noteOpen===a.id?`<div class="btns"><button data-v="pick:changes">✏️ طلب تعديل</button><button data-v="deferred">⏸️ تأجيل</button><button data-v="pick:clarify">❓ توضيح</button><button data-v="pick:noted">📝 ملاحظة</button></div>${pickMode?`<textarea rows="2" placeholder="${NEED_NOTE[pickMode]}"></textarea><div class="btns"><button class="ok" data-v="${pickMode}">أرسل</button></div>`:''}`:''}</div>`).join('')||'<p class="empty">ما فيه شي ينتظرك الحين 👌</p>'}
     ${ans.length?`<button class="linkb" id="rshowans">${showAnswered?'إخفاء':'عرض'} اللي رديت عليه (${ans.length})</button>${showAnswered?ans.map(a=>`<div class="ask answered"><div>${esc(a.body)}</div><div class="meta"><span class="st">${ASK_ST[a.status]||''}</span>${a.answer?' — '+esc(a.answer):''}</div></div>`).join(''):''}`:''}
   </details>`;
 }
 function bindAsks(){
   rp.querySelectorAll('[data-ask]').forEach(card=>{ const id=+card.dataset.ask;
     card.querySelectorAll('button[data-v]').forEach(b=>b.onclick=async()=>{ const v=b.dataset.v;
-      if(v==='note'){ noteOpen=noteOpen===id?null:id; renderRozna(); const t=rp.querySelector(`[data-ask="${id}"] textarea`); if(t) t.focus(); return; }
+      if(v==='more'){ noteOpen=noteOpen===id?null:id; pickMode=null; renderRozna(); return; }
+      if(v.startsWith('pick:')){ pickMode=v.slice(5); renderRozna(); const t=rp.querySelector(`[data-ask="${id}"] textarea`); if(t) t.focus(); return; }
       const note=(card.querySelector('textarea')?.value||'').trim();
-      if(v==='noted'&&!note){ card.querySelector('textarea').focus(); return; }
+      if(NEED_NOTE[v]&&!note){ card.querySelector('textarea')?.focus(); return; }
       card.querySelectorAll('button').forEach(x=>x.disabled=true); b.textContent='…';
-      noteOpen=null; await refresh({action:'ask',id,verdict:v,note}); }); });
+      noteOpen=null; pickMode=null; await refresh({action:'ask',id,verdict:v,note}); }); });
   const sa=rp.querySelector('#rshowans'); if(sa) sa.onclick=()=>{ showAnswered=!showAnswered; renderRozna(); };
 }
 function projectsHTML(){
