@@ -55,7 +55,35 @@ Deno.serve(async (req) => {
       }
     }
 
-    const [msgs, decs, pend, upd, projs, tks, asks] = await Promise.all([
+    const str = (v: unknown, n = 300) => String(v ?? "").trim().slice(0, n);
+    const num = (v: unknown) => { const x = Number(v); return Number.isFinite(x) ? Math.round(x * 1000) / 1000 : NaN; };
+    const day = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? "")) ? String(v) : null;
+    if (body.action === "fin_add") {
+      const amount = num(body.amount), kind = body.kind === "income" ? "income" : "expense";
+      if (!(amount > 0 && amount < 1e7)) return json({ error: "bad_amount" }, 400);
+      await sb.from("finance_entries").insert({ user_id: owner, kind, amount, project: str(body.project, 40) || null, note: str(body.note) || null, on_date: day(body.date) ?? undefined });
+    }
+    if (body.action === "fin_del" && body.id) await sb.from("finance_entries").delete().eq("id", body.id).eq("user_id", owner);
+    if (body.action === "sub_add") {
+      const amount = num(body.amount), name = str(body.name, 80);
+      if (!name || !(amount >= 0 && amount < 1e7)) return json({ error: "bad_amount" }, 400);
+      await sb.from("subscriptions").insert({ user_id: owner, name, amount, cycle: body.cycle === "yearly" ? "yearly" : "monthly", renew_date: day(body.renew), project: str(body.project, 40) || null });
+    }
+    if (body.action === "sub_cancel" && body.id) await sb.from("subscriptions").update({ status: "cancelled" }).eq("id", body.id).eq("user_id", owner);
+    if (body.action === "risk_add") {
+      const title = str(body.title); if (!title) return json({ error: "empty" }, 400);
+      await sb.from("risks").insert({ user_id: owner, title, project: str(body.project, 40) || null, level: ["عالي", "متوسط", "منخفض"].includes(body.level) ? body.level : "متوسط", owner: str(body.owner, 20) || null, action: str(body.risk_action) || null });
+    }
+    if (body.action === "risk_close" && body.id) await sb.from("risks").update({ status: "closed", closed_at: new Date().toISOString() }).eq("id", body.id).eq("user_id", owner);
+    if (body.action === "plan") {
+      const note = str(body.note, 2000);
+      const text = body.verdict === "approve" ? `☀️ اعتمدت خطة اليوم${note ? `\n${note}` : ""}` : `✏️ تعديل أولويات اليوم:\n${note}`;
+      if (body.verdict !== "approve" && !note) return json({ error: "empty" }, 400);
+      await sb.from("messages").insert({ user_id: owner, sender: "me", body: text, kind: "order", handled: false });
+    }
+    const since90 = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
+
+    const [msgs, decs, pend, upd, projs, tks, asks, fin, subs, risks, summ] = await Promise.all([
       sb.from("messages").select("id,sender,body,kind,created_at").eq("user_id", owner).in("sender", ["me", "steven"]).order("created_at", { ascending: false }).limit(60),
       sb.from("decisions").select("id,body,status,created_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(40),
       sb.from("messages").select("id", { count: "exact", head: true }).eq("user_id", owner).eq("kind", "order").eq("handled", false),
@@ -63,6 +91,10 @@ Deno.serve(async (req) => {
       sb.from("projects").select("id,name,status,link,description").eq("user_id", owner).order("sort"),
       sb.from("tasks").select("member,text,status,project,evidence,blocker,updated_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(400),
       sb.from("asks").select("id,body,project,member,link,status,answer,created_at,answered_at,priority,reason,recommendation,alternatives,cost,risks,due").eq("user_id", owner).order("created_at", { ascending: false }).limit(60),
+      sb.from("finance_entries").select("id,kind,amount,project,note,on_date").eq("user_id", owner).gte("on_date", since90).order("on_date", { ascending: false }).limit(300),
+      sb.from("subscriptions").select("id,name,project,amount,cycle,renew_date,status").eq("user_id", owner).eq("status", "active").order("renew_date", { ascending: true }),
+      sb.from("risks").select("id,title,project,level,owner,action,status,created_at,closed_at").eq("user_id", owner).order("created_at", { ascending: false }).limit(60),
+      sb.from("messages").select("body,created_at").eq("user_id", owner).eq("kind", "summary").order("created_at", { ascending: false }).limit(2),
     ]);
     return json({
       messages: (msgs.data ?? []).reverse(),
@@ -72,6 +104,10 @@ Deno.serve(async (req) => {
       projects: projs.data ?? [],
       tasks: tks.data ?? [],
       asks: asks.data ?? [],
+      finance: fin.data ?? [],
+      subs: subs.data ?? [],
+      risks: risks.data ?? [],
+      summaries: summ.data ?? [],
     });
   } catch (e) {
     return json({ error: String((e as Error).message).slice(0, 200) }, 500);

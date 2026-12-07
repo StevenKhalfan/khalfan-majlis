@@ -225,6 +225,15 @@
   @media (min-width:900px){ #rpanel .rnav{display:none} #rpanel .rscroll{padding-bottom:28px} }
   #rpanel .bad{color:#F3A9A0}
   #rpanel .rsearch{flex-direction:row!important}
+  #rpanel .plan{border-color:#6b5a32;background:linear-gradient(0deg,#1D2A30,#1D2A30)} #rpanel .prio{margin:4px 0 8px;padding-inline-start:22px;line-height:1.9;font-size:14.5px}
+  #rpanel .okline{color:#7FD19B;font-weight:600;margin:6px 0 0}
+  #rpanel .fstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0}
+  #rpanel .fstats div{background:#16222A;border:1px solid #2A3A40;border-radius:12px;padding:9px 11px} #rpanel .fstats span{display:block;font-size:11.5px;color:#A2B1B3;line-height:1.5} #rpanel .fstats b{font-size:17px}
+  #rpanel .g{color:#7FD19B} #rpanel .r{color:#F3A9A0} #rpanel .warn{background:#3a3020;border-radius:10px;padding:8px 10px;font-size:13px;color:#E5C58B}
+  #rpanel .warnt{color:#E5C58B}
+  #rpanel .fsub{margin-top:10px;background:#16222A;border:1px solid #2A3A40;border-radius:14px;padding:6px 12px 10px} #rpanel .fsub summary{color:#E5C58B;font-weight:600;min-height:40px;display:flex;align-items:center;cursor:pointer}
+  #rpanel .flist{margin-top:8px} #rpanel .frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px solid #2A3A40;font-size:13.5px} #rpanel .frow .fn{flex:1;min-width:120px}
+  #rpanel .risk{background:#16222A;border:1px solid #2A3A40;border-radius:14px;padding:10px 12px;margin-top:8px}
   @media (max-width:600px){ #rpanel .rsub{display:none} #rpanel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} #rpanel .kpi{padding:9px 11px} #rpanel .kv{font-size:21px} #rpanel .kpi.na .kv{font-size:15px;padding-top:3px} #rpanel .kh{display:none} #rpanel .rnew{flex:1 1 100%} #rpanel .rcard{padding:14px} }
 </style>
 <script type="importmap">
@@ -240,7 +249,7 @@
 <div id="scene"></div>
 <div id="labels"></div>
 <div class="bar">
-  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.0</small></div>
+  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.1</small></div>
   <button class="btn on" id="bMajlis">المجلس</button>
   <button class="btn" id="bCoffee">قهوة المغرب</button>
   <button class="btn" id="bTop">منظر علوي</button>
@@ -748,7 +757,7 @@ const roznaChars=[roznaSteven];
 const FN_URL='https://upmvonycmyqnuaswjojs.supabase.co/functions/v1/rozna';
 const MEMBERS=['michael','jennifer','christina','matthew','elizabeth'];
 const P_COL={green:'#3cb371',yellow:'#e0b13b',red:'#d9534f',blue:'#7aa6d6'}, P_LBL={green:'على المسار',yellow:'يحتاج دفعة',red:'متعثر',blue:'فكرة'};
-let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null, rq='', assignOpen=false;
+let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null, rq='', assignOpen=false, planEdit=false, finOpen=null, confirmDel=null, sim={p:'5',n:'50',f:'100',v:'1'};
 const MEM_NAME={michael:'مايكل',jennifer:'جنيفر',christina:'كرستينا',matthew:'ماثيو',elizabeth:'إليزابيث'};
 const ASK_ST={approved:'✅ وافقت',rejected:'❌ رفضت',noted:'📝 ملاحظتك',changes:'✏️ طلبت تعديل',deferred:'⏸️ أجّلت',clarify:'❓ طلبت توضيح'};
 const NEED_NOTE={noted:'اكتب ملاحظتك…',changes:'وش التعديل المطلوب؟',clarify:'وش اللي تبي توضيحه؟'};
@@ -804,7 +813,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawBoards);
 
 /* ---------- الواجهة ---------- */
 const rp=document.getElementById('rpanel'), rOpen=document.getElementById('ropen');
-const ERRS={net:'ما قدرت أوصل للروزنة. تأكد من الإنترنت.',locked:'محاولات كثيرة غلط. جرّب بعد ربع ساعة.',no_pin_set:'الرقم السري مو مركّب في Supabase بعد.'};
+const ERRS={bad_amount:'المبلغ غير صحيح.',empty:'اكتب النص المطلوب أول.',net:'ما قدرت أوصل للروزنة. تأكد من الإنترنت.',locked:'محاولات كثيرة غلط. جرّب بعد ربع ساعة.',no_pin_set:'الرقم السري مو مركّب في Supabase بعد.'};
 function headHTML(){ return `<div class="rhead"><div class="rlogo">س</div><div><div class="rsub">STEVEN KHALFAN | EXECUTIVE OFFICE</div><h2>الروزنة</h2></div><span class="rsp"></span>${getPin()?'<button class="rico" id="rlock" aria-label="قفل الروزنة">🔒</button>':''}<button class="rico" id="rclose" aria-label="تصغير الروزنة">−</button></div>`; }
 function bindHead(){ const c=rp.querySelector('#rclose'); if(c) c.onclick=()=>{ rp.classList.remove('open'); rOpen.classList.add('show'); stopPoll(); };
   const l=rp.querySelector('#rlock'); if(l) l.onclick=()=>{ setPin(''); RS.messages=[]; renderRozna(); }; }
@@ -825,7 +834,8 @@ function kpiHTML(){
   const k=[['المشاريع النشطة',RS.projects.length,'ولا مشروع متجمد',''],['ينتظر قرارك',pend,'في صندوق الاعتمادات','gold'],
     ['قيد التنفيذ',c(OPEN_ST),'شغالة أو تحت المراجعة','blue'],['المكتملة',c(['done']),'بنتيجة محفوظة','green'],
     ['المتعثرة',c(['blocked']),'تحتاج تدخل',c(['blocked'])?'red':''],['القرارات المفتوحة',RS.decisions.filter(d=>d.status==='active').length,'في سجل القرارات',''],
-    ['الإيرادات الشهرية','غير متوفر','المركز المالي','na'],['المخاطر الحرجة','غير متوفر','سجل المخاطر','na']];
+    (()=>{ const st=finStats(); return st.any?['صافي الشهر',OMR(st.net),'إيرادات '+OMR(st.inc)+' − مصروفات '+OMR(st.exp),st.net>=0?'green':'red']:['صافي الشهر','غير متوفر','سجّل أرقامك في المركز المالي','na']; })(),
+    (()=>{ const hi=(RS.risks||[]).filter(r=>r.status==='open'&&r.level==='عالي').length, op=(RS.risks||[]).filter(r=>r.status==='open').length; return ['المخاطر العالية',(RS.risks||[]).length?hi:'غير متوفر',op+' مفتوحة بالسجل',hi?'red':((RS.risks||[]).length?'':'na')]; })()];
   return `<section class="kpis" aria-label="البطاقات التنفيذية">${k.map(([l,v,h,cl])=>`<div class="kpi ${cl}"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kh">${h}</div></div>`).join('')}</section>`;
 }
 function labHTML(){
@@ -885,7 +895,7 @@ function teamHTML(){
 }
 function sideHTML(){
   return `<section class="rcard"><h3>☕ الاجتماعات</h3><div class="lines">${nextMeetings().map(x=>`<div>${x}</div>`).join('')}</div></section>
-  <section class="rcard fin"><h3>💰 المركز المالي</h3><div class="lines"><div>الإيرادات الشهرية: غير متوفر</div><div>المصروفات الشهرية: غير متوفر</div><div>التجديدات القادمة: غير متوفر</div></div><p class="rmeta">ماثيو يعبيها لما توصله أرقامك الحقيقية.</p></section>`;
+`;
 }
 function stevenHTML(){
   const active=RS.decisions.filter(d=>d.status==='active'), done=RS.decisions.filter(d=>d.status!=='active'), upd=RS.update;
@@ -923,6 +933,93 @@ function searchHTML(){
     RS.messages.filter(m=>has(m.body)).map(m=>['💬 رسالة',m.body])).slice(0,30);
   return `<section class="rcard"><h3>🔎 نتائج «${esc(q)}» (${res.length})</h3>${res.map(([k,v])=>`<div class="sres"><span class="rmeta">${k}</span><div>${esc(cut(v))}</div></div>`).join('')||'<p class="empty">ما لقيت شي.</p>'}</section>`;
 }
+const OMR=v=>(Math.round(+v*1000)/1000).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:3})+' ر.ع';
+const musToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Muscat'});
+const musDay=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'Asia/Muscat'});
+function finStats(){
+  const ym=musToday().slice(0,7), F=(RS.finance||[]).filter(e=>String(e.on_date).slice(0,7)===ym);
+  const inc=F.filter(e=>e.kind==='income').reduce((a,e)=>a+ +e.amount,0), exp=F.filter(e=>e.kind==='expense').reduce((a,e)=>a+ +e.amount,0);
+  const subsM=(RS.subs||[]).reduce((a,s)=>a+(s.cycle==='yearly'? +s.amount/12 : +s.amount),0);
+  const today=musToday(), lim=new Date(Date.now()+30*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Muscat'});
+  const soon=(RS.subs||[]).filter(s=>s.renew_date&&s.renew_date>=today&&s.renew_date<=lim);
+  return {inc,exp,net:inc-exp,subsM,soon,any:F.length>0};
+}
+function planHTML(){
+  const s=(RS.summaries||[]).find(x=>String(x.body).startsWith('☀️')&&musDay(x.created_at)===musToday());
+  const approved=RS.messages.some(m=>m.sender==='me'&&String(m.body).startsWith('☀️ اعتمدت خطة اليوم')&&musDay(m.created_at)===musToday());
+  const pend=(RS.asks||[]).filter(a=>a.status==='pending').length;
+  let pr=[]; if(s){ const t=String(s.body), i=t.indexOf('🎯'); if(i>=0) pr=t.slice(i).split('\n').slice(1).map(l=>l.replace(/^[\s\-•*\d.]+/,'').trim()).filter(Boolean).slice(0,3); }
+  return `<section class="rcard plan" id="r-plan"><div class="rtitle"><h3>☀️ خطة اليوم</h3><span class="rmeta">${s?'من قهوة الصبح '+fmtT(s.created_at):'قهوة الصبح لسا ما انعقدت اليوم'}</span></div>
+    ${pr.length?`<ol class="prio">${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<p class="rmeta">${s?'ما لقيت قسم الأولويات في تقرير اليوم.':'أول ما يوصل تقرير قهوة الصبح تطلع هنا أولويات اليوم.'}</p>`}
+    <div class="rmeta">❓ ${pend} بنود تنتظر قرارك${pend?` · تقريبًا ${Math.max(2,pend)} دقايق`:''}</div>
+    ${approved?'<p class="okline">✅ اعتمدت خطة اليوم.</p>':''}
+    <div class="btns">${approved?'':`<button class="ok" id="pl-ok" ${s?'':'disabled'}>✓ اعتماد خطة اليوم</button>`}<button id="pl-edit">✏️ تعديل الأولويات</button><button id="pl-asks">❓ مراجعة القرارات</button><button id="pl-new">📌 إصدار تكليف</button></div>
+    ${planEdit?`<textarea id="pl-note" rows="2" placeholder="وش الأولويات اللي تبيها اليوم؟"></textarea><div class="btns"><button class="ok" id="pl-send">أرسل التعديل لستيفن</button></div>`:''}
+  </section>`;
+}
+function financeHTML(){
+  const st=finStats(), F=(RS.finance||[]).slice(0,8), P=RS.projects||[];
+  const popt=`<option value="">—</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}`;
+  return `<section class="rcard fin" id="r-fin"><div class="rtitle"><h3>💰 المركز المالي</h3><span class="rmeta">أرقامك الفعلية فقط · هالشهر</span></div>
+    <div class="fstats"><div><span>الإيرادات</span><b class="g">${st.any?OMR(st.inc):'—'}</b></div><div><span>المصروفات</span><b class="r">${st.any?OMR(st.exp):'—'}</b></div><div><span>الصافي</span><b>${st.any?OMR(st.net):'—'}</b></div><div><span>الاشتراكات شهريًا</span><b>${(RS.subs||[]).length?OMR(st.subsM):'—'}</b></div></div>
+    ${st.soon.length?`<p class="warn">⏰ تجديدات خلال 30 يوم: ${st.soon.map(s=>`${esc(s.name)} (${s.renew_date} · ${OMR(s.amount)})`).join('، ')}</p>`:''}
+    <details class="fsub" ${finOpen==='e'?'open':''} data-fo="e"><summary>➕ سجّل إيراد أو مصروف</summary>
+      <div class="fgrid"><label>النوع<select id="fe-k"><option value="expense">مصروف</option><option value="income">إيراد</option></select></label>
+      <label>المبلغ (ر.ع)<input id="fe-a" type="number" step="0.001" min="0" inputmode="decimal"></label>
+      <label>المشروع<select id="fe-p">${popt}</select></label><label>التاريخ<input id="fe-d" type="date" value="${musToday()}"></label></div>
+      <label class="full">ملاحظة<input id="fe-n" placeholder="مثال: استضافة، دخل رعاية…"></label><div class="btns"><button class="ok" id="fe-go">حفظ</button></div></details>
+    ${F.length?`<div class="flist">${F.map(e=>`<div class="frow"><span class="${e.kind==='income'?'g':'r'}">${e.kind==='income'?'+':'−'}${OMR(e.amount)}</span><span class="fn">${esc([e.note,PNAME(e.project)].filter(Boolean).join(' · '))}</span><span class="rmeta">${e.on_date}</span><button class="mini" data-fdel="${e.id}" aria-label="حذف القيد">✕</button></div>`).join('')}</div>`:'<p class="empty">ما فيه قيود لين الحين.</p>'}
+    <details class="fsub" ${finOpen==='s'?'open':''} data-fo="s"><summary>🔁 الاشتراكات (${(RS.subs||[]).length})</summary>
+      ${(RS.subs||[]).map(s=>`<div class="frow"><span class="fn"><b>${esc(s.name)}</b>${s.project?` · ${esc(PNAME(s.project))}`:''}</span><span>${OMR(s.amount)} / ${s.cycle==='yearly'?'سنة':'شهر'}</span><span class="rmeta">${s.renew_date?'التجديد '+s.renew_date:''}</span><button class="mini" data-scan="${s.id}" aria-label="إلغاء الاشتراك من القائمة">✕</button></div>`).join('')||'<p class="empty">ما فيه اشتراكات مسجلة.</p>'}
+      <div class="fgrid"><label>الاسم<input id="fs-n" placeholder="مثال: Claude Pro"></label><label>المبلغ (ر.ع)<input id="fs-a" type="number" step="0.001" min="0" inputmode="decimal"></label>
+      <label>الدورة<select id="fs-c"><option value="monthly">شهري</option><option value="yearly">سنوي</option></select></label><label>التجديد الجاي<input id="fs-r" type="date"></label>
+      <label>المشروع<select id="fs-p">${popt}</select></label></div><div class="btns"><button class="ok" id="fs-go">أضف الاشتراك</button></div></details>
+    <details class="fsub sim" ${finOpen==='m'?'open':''} data-fo="m"><summary>🧮 المحاكي المالي (افتراضات، مو أرقام فعلية)</summary>
+      <div class="fgrid"><label>سعر الاشتراك (ر.ع)<input class="sm" id="sm-p" type="number" step="0.001" value="${sim.p}"></label><label>عدد المشتركين<input class="sm" id="sm-n" type="number" step="1" value="${sim.n}"></label>
+      <label>التكلفة الثابتة شهريًا<input class="sm" id="sm-f" type="number" step="0.001" value="${sim.f}"></label><label>التكلفة المتغيرة لكل مشترك<input class="sm" id="sm-v" type="number" step="0.001" value="${sim.v}"></label></div>
+      <div id="sm-out">${simOut()}</div></details>
+  </section>`;
+}
+function simOut(){
+  const p=+sim.p||0, n=Math.max(0,Math.floor(+sim.n||0)), f=+sim.f||0, v=+sim.v||0;
+  const rev=p*n, cost=f+v*n, sur=rev-cost;
+  const be=p>v?Math.ceil(f/(p-v)):null;
+  return `<div class="fstats"><div><span>الإيرادات = ${OMR(p)} × ${n}</span><b class="g">${OMR(rev)}</b></div><div><span>التكاليف = ${OMR(f)} + ${OMR(v)} × ${n}</span><b class="r">${OMR(cost)}</b></div>
+    <div><span>الفائض التشغيلي</span><b class="${sur>=0?'g':'r'}">${OMR(sur)}</b></div><div><span>نقطة التعادل</span><b>${be===null?'—':be+' مشترك'}</b></div></div>
+    <p class="rmeta">${be===null?'⚠️ السعر أقل من أو يساوي التكلفة المتغيرة، فما فيه نقطة تعادل في هالنموذج: كل مشترك يزيد الخسارة.':`تحتاج ${be} مشترك عشان تغطي التكلفة الثابتة (${OMR(f)} ÷ (${OMR(p)} − ${OMR(v)})، مقرّبة للأعلى). ${n>=be?'✅ العدد الحالي فوق نقطة التعادل.':`باقي ${be-n} مشترك.`}`}</p>`;
+}
+function risksHTML(){
+  const R=RS.risks||[], open=R.filter(r=>r.status==='open'), LC={'عالي':'#E8A39A','متوسط':'#E5C58B','منخفض':'#8FC1F0'};
+  const P=RS.projects||[];
+  return `<section class="rcard" id="r-risks"><div class="rtitle"><h3>⚠️ سجل المخاطر</h3><span class="rmeta">${open.length} مفتوحة</span></div>
+    ${open.map(r=>`<div class="risk"><div class="arow"><span class="pri" style="--p:${LC[r.level]}">${esc(r.level)}</span><span class="rmeta">${[PNAME(r.project),MEM_NAME[r.owner]?'المسؤول: '+MEM_NAME[r.owner]:''].filter(Boolean).join(' · ')}</span></div>
+      <div class="atx">${esc(r.title)}</div>${r.action?`<div class="rmeta">الإجراء: ${esc(r.action)}</div>`:'<div class="rmeta warnt">ما له إجراء لين الحين</div>'}
+      <div class="btns"><button data-rclose="${r.id}">✓ انقفل الخطر</button></div></div>`).join('')||'<p class="empty">ما فيه مخاطر مسجلة.</p>'}
+    <details class="fsub" ${finOpen==='r'?'open':''} data-fo="r"><summary>➕ سجّل خطر</summary>
+      <label class="full">الخطر<input id="rk-t" placeholder="وش الخطر بجملة؟"></label>
+      <div class="fgrid"><label>المستوى<select id="rk-l"><option>عالي</option><option selected>متوسط</option><option>منخفض</option></select></label>
+      <label>المشروع<select id="rk-p"><option value="">—</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label>
+      <label>المسؤول<select id="rk-o"><option value="">—</option>${MEMBERS.map(m=>`<option value="${m}">${MEM_NAME[m]}</option>`).join('')}</select></label></div>
+      <label class="full">الإجراء المقترح<input id="rk-a" placeholder="وش نسوي عشان نقلله؟"></label><div class="btns"><button class="ok" id="rk-go">حفظ</button></div></details>
+  </section>`;
+}
+function bindExtra(){
+  const $=id=>rp.querySelector(id), v=id=>($(id)?.value||'').trim();
+  rp.querySelectorAll('details[data-fo]').forEach(d=>d.ontoggle=()=>{ if(d.open) finOpen=d.dataset.fo; else if(finOpen===d.dataset.fo) finOpen=null; });
+  const busy=b=>{ b.disabled=true; b.textContent='…'; };
+  if($('#pl-ok')) $('#pl-ok').onclick=e=>{ busy(e.target); refresh({action:'plan',verdict:'approve'}); };
+  $('#pl-edit').onclick=()=>{ planEdit=!planEdit; renderRozna(); $('#pl-note')?.focus(); };
+  if($('#pl-send')) $('#pl-send').onclick=e=>{ const n=v('#pl-note'); if(!n){ $('#pl-note').focus(); return; } busy(e.target); planEdit=false; refresh({action:'plan',verdict:'edit',note:n}); };
+  $('#pl-asks').onclick=()=>$('#r-asks')?.scrollIntoView({behavior:'smooth',block:'start'});
+  $('#pl-new').onclick=()=>{ assignOpen=true; renderRozna(); rp.querySelector('.rscroll').scrollTop=0; $('#at')?.focus(); };
+  $('#fe-go').onclick=e=>{ const a=+v('#fe-a'); if(!(a>0)){ $('#fe-a').focus(); return; } busy(e.target); refresh({action:'fin_add',kind:v('#fe-k'),amount:a,project:v('#fe-p'),date:v('#fe-d'),note:v('#fe-n')}); };
+  rp.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>{ if(confirmDel===+b.dataset.fdel){ confirmDel=null; busy(b); refresh({action:'fin_del',id:+b.dataset.fdel}); } else { confirmDel=+b.dataset.fdel; b.textContent='متأكد؟'; } });
+  $('#fs-go').onclick=e=>{ const a=+v('#fs-a'), n=v('#fs-n'); if(!n){ $('#fs-n').focus(); return; } if(!(a>=0)||v('#fs-a')===''){ $('#fs-a').focus(); return; } busy(e.target); refresh({action:'sub_add',name:n,amount:a,cycle:v('#fs-c'),renew:v('#fs-r'),project:v('#fs-p')}); };
+  rp.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>{ busy(b); refresh({action:'sub_cancel',id:+b.dataset.scan}); });
+  $('#rk-go').onclick=e=>{ const t=v('#rk-t'); if(!t){ $('#rk-t').focus(); return; } busy(e.target); refresh({action:'risk_add',title:t,level:v('#rk-l'),project:v('#rk-p'),owner:v('#rk-o'),risk_action:v('#rk-a')}); };
+  rp.querySelectorAll('[data-rclose]').forEach(b=>b.onclick=()=>{ busy(b); refresh({action:'risk_close',id:+b.dataset.rclose}); });
+  rp.querySelectorAll('.sm').forEach(i=>i.oninput=()=>{ sim={p:v('#sm-p'),n:v('#sm-n'),f:v('#sm-f'),v:v('#sm-v')}; $('#sm-out').innerHTML=simOut(); });
+}
 function renderRozna(){
   if(!getPin()||rErr==='bad_pin'||rErr==='need_pin'){
     rp.innerHTML=`<div class="rwrap">${headHTML()}<div class="login"><h3>🔒 الرقم السري</h3><p>اكتب رقم الروزنة. مرة وحدة بس لكل جهاز.</p>
@@ -939,11 +1036,11 @@ function renderRozna(){
       <label class="rsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" aria-label="بحث شامل" placeholder="ابحث في المهام والقرارات والمشاريع…" value="${esc(rq)}"></label>
       <button class="rnew" id="rnew">+ تكليف جديد</button></div>
     ${ERRS[rErr]?`<p class="bad">${ERRS[rErr]}</p>`:''}
-    ${assignHTML()}${searchHTML()}${kpiHTML()}
-    <div class="rcols"><div class="rmain">${asksHTML()}${projectsHTML()}${stevenHTML()}</div>
+    ${assignHTML()}${searchHTML()}${kpiHTML()}${planHTML()}
+    <div class="rcols"><div class="rmain">${asksHTML()}${financeHTML()}${projectsHTML()}${risksHTML()}${stevenHTML()}</div>
       <div class="rside">${labHTML()}${teamHTML()}${sideHTML()}</div></div>
   </div></div>
-  <nav class="rnav" aria-label="أقسام الروزنة"><a href="#r-asks">القرارات</a><a href="#r-lab">المختبر</a><a href="#r-projects">المشاريع</a><a href="#r-team">الفريق</a><a href="#r-steven">ستيفن</a></nav>`;
+  <nav class="rnav" aria-label="أقسام الروزنة"><a href="#r-plan">اليوم</a><a href="#r-asks">القرارات</a><a href="#r-fin">المالية</a><a href="#r-projects">المشاريع</a><a href="#r-steven">ستيفن</a></nav>`;
   bindHead();
   const sc=rp.querySelector('.rscroll'); if(keep!=null) sc.scrollTop=keep;
   rp.querySelectorAll('.rnav a').forEach(a=>a.onclick=e=>{ e.preventDefault(); rp.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'}); });
@@ -957,9 +1054,9 @@ function renderRozna(){
     rp.querySelector('#asend').onclick=async()=>{ const g=id=>rp.querySelector(id).value.trim(); const t=g('#at'); if(!t){ rp.querySelector('#at').focus(); return; }
       const w=g('#aw'), p=g('#ap'); const txt=`📌 تكليف جديد\nالعضو: ${w?BY[w].name:'ستيفن يختار'}\nالمشروع: ${p?PNAME(p):'—'}\nالأولوية: ${g('#apr')}\nالمطلوب: ${t}\nالمخرج النهائي: ${g('#ao')||'—'}\nالموعد: ${g('#ad')||'—'}`;
       rp.querySelector('#asend').disabled=true; assignOpen=false; await refresh({action:'send',text:txt}); }; }
-  bindAsks();
+  bindAsks(); bindExtra();
 }
-function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!assignOpen&&!document.activeElement?.matches?.('#rtext,#rq')) refresh(); },60000); }
+function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!assignOpen&&!planEdit&&!finOpen&&!document.activeElement?.matches?.('#rtext,#rq')) refresh(); },60000); }
 function stopPoll(){ if(timer) clearInterval(timer); timer=null; }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&rp.classList.contains('open')&&getPin()) refresh(); });
 function openRozna(){ renderRozna(); rp.classList.add('open'); rOpen.classList.remove('show'); if(getPin()){ refresh(); startPoll(); } }
