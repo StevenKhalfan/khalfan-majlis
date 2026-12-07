@@ -235,6 +235,39 @@
   #rpanel .flist{margin-top:8px} #rpanel .frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px solid #2A3A40;font-size:13.5px} #rpanel .frow .fn{flex:1;min-width:120px}
   #rpanel .risk{background:#16222A;border:1px solid #2A3A40;border-radius:14px;padding:10px 12px;margin-top:8px}
   @media (max-width:600px){ #rpanel .rsub{display:none} #rpanel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} #rpanel .kpi{padding:9px 11px} #rpanel .kv{font-size:21px} #rpanel .kpi.na .kv{font-size:15px;padding-top:3px} #rpanel .kh{display:none} #rpanel .rnew{flex:1 1 100%} #rpanel .rcard{padding:14px} }
+
+  /* ===== الهيكل التنظيمي ===== */
+  #org{position:fixed;inset:0;z-index:10;background:#111A20;color:#F1EDE4;overflow:auto;display:none;font-family:'IBM Plex Sans Arabic',sans-serif}
+  #org.open{display:block}
+  #org .owrap{max-width:1320px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
+  #org .otop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #2A3A40;padding-bottom:14px}
+  #org .rsub{font-size:11px;letter-spacing:.12em;color:#A2B1B3} #org h2{margin:2px 0 4px;font-size:26px} #org .otop p{margin:0;color:#A2B1B3;font-size:13.5px}
+  #org .rico{width:44px;height:44px;border-radius:12px;border:1px solid #2A3A40;background:#1D2A30;color:#F1EDE4;font-size:18px;cursor:pointer;flex:none}
+  #org .otree{display:flex;flex-direction:column;align-items:center}
+  #org .olevel1{width:min(560px,100%)}
+  #org .oline{width:2px;height:28px;background:#C6A15B}
+  #org .olevel2{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;border-top:2px solid #C6A15B;padding-top:18px;position:relative}
+  #org .obranch{position:relative} #org .obranch::before{content:'';position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#C6A15B}
+  #org .ocard{background:#1D2A30;border:1px solid #2A3A40;border-top:4px solid var(--c);border-radius:18px;padding:14px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+  #org .ocard.big{border-color:#6b5a32;border-top-color:#C6A15B}
+  #org .ohead{display:flex;gap:12px;align-items:center}
+  #org .ophoto{width:76px;height:76px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 35%,#f3e6cc,#d9c3a0);border:3px solid var(--c);overflow:hidden;display:grid;place-items:center}
+  #org .ocard.big .ophoto{width:92px;height:92px}
+  #org .ophoto img{width:100%;height:100%;object-fit:cover} #org .ophoto span{font-size:30px;font-weight:700;color:#3a2716}
+  #org h3{margin:0;font-size:18px} #org .otitle{font-size:12.5px;color:#E5C58B;margin-top:2px}
+  #org .otrial{display:inline-block;margin-top:4px;font-size:11px;background:#3a3020;color:#E5C58B;border-radius:8px;padding:1px 8px}
+  #org .ost{font-size:12px;color:#A2B1B3;margin-top:3px}
+  #org .olabel{font-size:11.5px;color:#8FA0A2;margin-top:6px;letter-spacing:.04em}
+  #org .oduties{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.75;color:#D7DCDB}
+  #org .oprojs{display:flex;flex-wrap:wrap;gap:5px} #org .oprojs span{font-size:11.5px;background:#16222A;border:1px solid #2A3A40;border-radius:8px;padding:2px 8px}
+  #org .oorder{margin-top:auto;min-height:44px;border-radius:12px;border:1px solid var(--c);background:transparent;color:#F1EDE4;font:600 13.5px 'IBM Plex Sans Arabic';cursor:pointer}
+  #org .oorder:hover{background:#16222A}
+  #org .oshared{background:#1D2A30;border:1px solid #2A3A40;border-radius:18px;padding:16px} #org .oshared h3{margin-bottom:4px} #org .rmeta{font-size:12px;color:#A2B1B3}
+  #org .osrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #2A3A40;font-size:14px}
+  #org .osrow span{display:flex;align-items:center;gap:6px;color:#D7DCDB} #org .osrow i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+  #org .osrow small{color:#A2B1B3}
+  @media (max-width:600px){ #org .olevel2{border-top:0;padding-top:0;grid-template-columns:1fr;border-right:2px solid #C6A15B;padding-right:14px;width:auto;margin-right:2px} #org .obranch::before{top:28px;left:auto;right:-16px;width:14px;height:2px} #org .oline{height:18px} }
+  body.org-open #crew,body.org-open .hint{display:none}
 </style>
 <script type="importmap">
 { "imports": {
@@ -249,10 +282,11 @@
 <div id="scene"></div>
 <div id="labels"></div>
 <div class="bar">
-  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.1</small></div>
+  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.2</small></div>
   <button class="btn on" id="bMajlis">المجلس</button>
   <button class="btn" id="bCoffee">قهوة المغرب</button>
   <button class="btn" id="bTop">منظر علوي</button>
+  <button class="btn" id="bOrg">🗂️ الهيكل</button>
   <button class="btn" id="bRozna">⭐ الروزنة</button>
 </div>
 <div class="hint" id="hint">اسحب للتدوير • قرّب بإصبعين أو العجلة • اضغط على أي عضو</div>
@@ -260,6 +294,7 @@
 <aside id="rpanel" aria-label="روزنة المدير العام"></aside>
 <button id="ropen">⭐ افتح مكتب ستيفن</button>
 <aside id="sheet" aria-live="polite"></aside>
+<section id="org" aria-label="الهيكل التنظيمي"></section>
 
 <script type="module">
 import * as THREE from 'three';
@@ -1141,6 +1176,50 @@ function focusOn(id){ if(mode==='top') return; const list=mode==='coffee'?coffee
 document.getElementById('bMajlis').onclick=()=>setMode('majlis');
 document.getElementById('bCoffee').onclick=()=>setMode('coffee');
 document.getElementById('bTop').onclick=()=>setMode('top');
+/* ---------- الهيكل التنظيمي ---------- */
+const TITLES={steven:'المدير العام · CEO',michael:'التقنية والمشاريع · CTO',jennifer:'التسويق والنمو · CMO',christina:'التصميم والإبداع · CCO',matthew:'المكتب والمالية · COO & CFO',elizabeth:'البحث والمعرفة · CRKO'};
+const SHARED=[['MVP مختبر التداول','michael','الكل'],['رحلة المتعلم التعليمية','christina','مايكل، جنيفر، إليزابيث'],['نموذج الاشتراكات والإيرادات','matthew','جنيفر، مايكل'],['حملة إطلاق المختبر','jennifer','الكل'],['رحلة المورد في محل','michael','كرستينا، جنيفر'],['إنتاج محتوى AI Minute','jennifer','مايكل، كرستينا، إليزابيث'],['تقييم فرص المشاريع الجديدة','matthew','الكل'],['تطوير المجلس والروزنة','michael','كرستينا، ماثيو'],['مراجعة جاهزية الإطلاق','matthew','الكل']];
+const PORTRAITS={};
+function makePortraits(){
+  if(Object.keys(PORTRAITS).length) return;
+  try{
+    const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setSize(256,256); r.setPixelRatio(1);
+    r.outputColorSpace=renderer.outputColorSpace; r.toneMapping=renderer.toneMapping;
+    const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xfff1d6,0x6b4a2e,1.4)); const dl=new THREE.DirectionalLight(0xffe2bf,1.6); dl.position.set(1.5,3,4); sc.add(dl);
+    const cam=new THREE.PerspectiveCamera(26,1,0.1,50); cam.position.set(0,1.95,3.6); cam.lookAt(0,1.78,0);
+    for(const t of TEAM){ const c=makeCharacter(t.id); if(c.userData.drone) c.userData.drone.visible=false; sc.add(c); r.render(sc,cam); PORTRAITS[t.id]=r.domElement.toDataURL('image/png'); sc.remove(c); }
+    r.dispose();
+  }catch(e){ /* بدون صور: الحرف الأول بداله */ }
+}
+const orgEl=document.getElementById('org');
+function memberStatus(id){
+  if(!RS.tasks?.length && !RS.asks?.length) return '';
+  const ts=RS.tasks.filter(t=>t.member===id), f=s=>ts.find(t=>t.status===s), a=(RS.asks||[]).find(x=>x.status==='pending'&&x.member===id);
+  if(f('blocked')) return '⛔ متعثر'; if(f('doing')||f('changes')) return '⏳ يشتغل على مهمة'; if(f('review')) return '👀 تحت المراجعة'; if(a) return '⌛ ينتظر اعتمادك'; if(f('new')) return '📌 عنده تكليف'; return '✅ متاح';
+}
+function orgCard(t,big){
+  const img=PORTRAITS[t.id]?`<img src="${PORTRAITS[t.id]}" alt="">`:`<span>${t.name[0]}</span>`, st=memberStatus(t.id);
+  return `<article class="ocard${big?' big':''}" style="--c:${t.color}">
+    <div class="ohead"><div class="ophoto">${img}</div><div><h3>${t.name}</h3><div class="otitle">${TITLES[t.id]||t.role}</div>${t.trial?`<span class="otrial">🧪 ${t.trial}</span>`:''}${st?`<div class="ost">${st}</div>`:''}</div></div>
+    <div class="olabel">المهام</div><ul class="oduties">${t.duties.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+    <div class="olabel">المشاريع</div><div class="oprojs">${t.projects.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
+    ${t.id!=='steven'?`<button class="oorder" data-oid="${t.id}">أعطِ ${t.name.split(' ')[0]} أمر</button>`:''}
+  </article>`;
+}
+function openOrg(){
+  makePortraits(); const s=BY.steven, rest=TEAM.filter(t=>t.id!=='steven');
+  orgEl.innerHTML=`<div class="owrap"><div class="otop"><div><div class="rsub">KHALFAN TEAM</div><h2>🗂️ الهيكل التنظيمي</h2><p>ستيفن وحده يوزّع المهام، وكل عضو يشتغل في تخصصه.</p></div><button class="rico" id="oclose" aria-label="إغلاق الهيكل">✕</button></div>
+    <div class="otree"><div class="olevel1">${orgCard(s,true)}</div><div class="oline" aria-hidden="true"></div><div class="olevel2">${rest.map(t=>`<div class="obranch">${orgCard(t)}</div>`).join('')}</div></div>
+    <section class="oshared"><h3>🤝 المهام المشتركة</h3><p class="rmeta">المسؤول الأول يجمع المخرجات ويراجعها، وما يوزّع تكليفات بنفسه.</p>
+      ${SHARED.map(([n,o,w])=>`<div class="osrow"><b>${n}</b><span><i style="background:${BY[o].color}">${BY[o].name[0]}</i>${MEM_NAME[o]} <small>مع ${w}</small></span></div>`).join('')}</section></div>`;
+  orgEl.classList.add('open'); document.body.classList.add('org-open');
+  orgEl.querySelector('#oclose').onclick=closeOrg;
+  orgEl.querySelectorAll('[data-oid]').forEach(b=>b.onclick=()=>{ closeOrg(); openSheet(b.dataset.oid); });
+}
+function closeOrg(){ orgEl.classList.remove('open'); document.body.classList.remove('org-open'); }
+document.getElementById('bOrg').onclick=()=>orgEl.classList.contains('open')?closeOrg():openOrg();
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&orgEl.classList.contains('open')) closeOrg(); });
+
 document.getElementById('bRozna').onclick=()=>setMode('rozna');
 
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let downAt=null;
