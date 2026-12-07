@@ -152,6 +152,80 @@
   #loading{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#1b130d;color:var(--sand);font-size:18px;transition:opacity .6s}
   #loading.gone{opacity:0;pointer-events:none}
   #err{display:none;position:fixed;inset:auto 12px 12px 12px;z-index:11;background:#7a1e1e;color:#fff;padding:12px;border-radius:12px;font-size:13px}
+
+  /* ===== الروزنة v7: لوحة تنفيذية داكنة ===== */
+  #rpanel{inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;border-radius:0!important;padding:0!important;background:#111A20!important;color:#F1EDE4;transform:translateY(105%);z-index:9}
+  #rpanel.open{transform:none!important}
+  @media (min-width:900px){ #rpanel{transform:translateY(105%)} }
+  #rpanel .rscroll{flex:1;overflow:auto;min-height:0;padding:18px 16px 90px}
+  #rpanel .rwrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  #rpanel>.rwrap{padding:18px 16px;overflow:auto}
+  #rpanel .rhead{gap:12px;border-bottom:1px solid #2A3A40;padding-bottom:14px}
+  #rpanel .rlogo{width:46px;height:46px;border-radius:14px;background:#C6A15B;color:#111A20;display:grid;place-items:center;font-weight:700;font-size:21px;flex:none}
+  #rpanel .rsub{font-size:11px;letter-spacing:.1em;color:#A2B1B3} #rpanel .rhead h2{font-size:26px;margin:0}
+  #rpanel .rsp{flex:1}
+  #rpanel .rico{width:44px;height:44px;border-radius:12px;border:1px solid #2A3A40;background:#1D2A30;color:#F1EDE4;font-size:18px;cursor:pointer}
+  #rpanel .rbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  #rpanel .rgreet{font-size:15px;flex:1 1 260px} #rpanel .rgreet span{color:#A2B1B3;font-size:13px}
+  #rpanel .rsearch{display:flex;align-items:center;gap:8px;background:#1D2A30;border:1px solid #2A3A40;border-radius:12px;padding:0 12px;min-height:44px;color:#A2B1B3;flex:1 1 260px}
+  #rpanel .rsearch input{background:transparent;border:0;color:#F1EDE4;font:14px 'IBM Plex Sans Arabic',sans-serif;flex:1;outline:none;min-width:0}
+  #rpanel .rnew{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#C6A15B;color:#111A20;font:700 14px 'IBM Plex Sans Arabic';cursor:pointer}
+  #rpanel .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  #rpanel .kpi{background:#1D2A30;border:1px solid #2A3A40;border-radius:16px;padding:12px 14px}
+  #rpanel .kl{font-size:12.5px;color:#A2B1B3} #rpanel .kv{font-size:26px;font-weight:700;margin-top:2px} #rpanel .kh{font-size:11.5px;color:#8FA0A2}
+  #rpanel .kpi.gold .kv{color:#E5C58B} #rpanel .kpi.blue .kv{color:#8FC1F0} #rpanel .kpi.green .kv{color:#7FD19B} #rpanel .kpi.red .kv{color:#F3A9A0} #rpanel .kpi.na .kv{color:#A2B1B3;font-size:18px;padding-top:6px}
+  #rpanel .rcols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+  #rpanel .rmain{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  #rpanel .rside{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+  #rpanel .rcard{background:#1D2A30;border:1px solid #2A3A40;border-radius:20px;padding:16px 18px;scroll-margin-top:12px}
+  #rpanel .rcard h3{margin:0 0 10px;font-size:18px}
+  #rpanel .rtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap} #rpanel .rtitle h3{margin:0}
+  #rpanel .rmeta{font-size:12px;color:#A2B1B3}
+  #rpanel .cnt{background:#C6A15B;color:#111A20;border-radius:10px;padding:0 8px;font-size:13px;margin-inline-start:4px}
+  #rpanel .lab{background:#28382F;border-color:#3B5244} #rpanel .lab .rk{font-size:12px;color:#C9D8CD} #rpanel .lab h3{margin:2px 0 6px}
+  #rpanel .lab p{margin:0;font-size:13.5px;line-height:1.8;color:#E4ECE6}
+  #rpanel .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px} #rpanel .chips span{font-size:12px;background:#1F2D25;border-radius:8px;padding:3px 9px}
+  #rpanel .fin{background:#25303D;border-color:#33414F}
+  #rpanel .lines{font-size:13.5px;line-height:2;color:#D7DCDB}
+  #rpanel .ask{background:#16222A;border:1px solid #2A3A40;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px}
+  #rpanel .arow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #rpanel .ask .pri{color:#111A20;background:var(--p);font-size:11.5px;border-radius:8px;padding:1px 8px;margin:0}
+  #rpanel .atx{font-size:15px;font-weight:600;line-height:1.65;margin-top:6px}
+  #rpanel .alink{display:inline-block;margin-top:6px;color:#E5C58B;font-weight:600;word-break:break-all}
+  #rpanel .adet{margin-top:8px;font-size:13px;color:#D7DCDB} #rpanel .adet summary{color:#E5C58B;min-height:32px}
+  #rpanel .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px;line-height:1.6} #rpanel .dgrid b{color:#E5C58B}
+  #rpanel .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  #rpanel .btns button{flex:1 1 auto;min-height:44px;border-radius:12px;border:1px solid #2A3A40;background:transparent;color:#F1EDE4;font:600 13.5px 'IBM Plex Sans Arabic';cursor:pointer;padding:0 12px}
+  #rpanel .btns .ok{background:#3E8E5E!important;border-color:#3E8E5E!important;color:#fff} #rpanel .btns .no{color:#F3A9A0}
+  #rpanel textarea,#rpanel input:not(#rq),#rpanel select{width:100%;box-sizing:border-box;background:#16222A;border:1px solid #2A3A40;border-radius:12px;color:#F1EDE4;font:14px 'IBM Plex Sans Arabic';padding:10px 12px;min-height:44px}
+  #rpanel .ask.answered{opacity:.6}
+  #rpanel .linkb{color:#E5C58B;min-height:36px}
+  #rpanel .empty{color:#A2B1B3;opacity:1}
+  #rpanel .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  #rpanel .pbox{background:#16222A;border:1px solid #2A3A40;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+  #rpanel .pbox .pn{display:flex;align-items:center;gap:8px} #rpanel .pd{width:10px;height:10px;border-radius:50%;flex:none}
+  #rpanel .pdesc{font-size:12.5px;color:#C6CFCF;line-height:1.6} #rpanel .pbox a{color:#E5C58B;font-weight:600;font-size:13px}
+  #rpanel .mem2{display:flex;align-items:center;gap:10px;padding:6px 0} #rpanel .mem2 i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+  #rpanel .mem2 b{display:block;font-size:14px} #rpanel .mem2 span{font-size:12.5px;color:#A2B1B3;line-height:1.5}
+  #rpanel .ucard{background:#16222A;color:#F1EDE4;border:1px solid #2A3A40}
+  #rpanel .dcard{background:#16222A;border-color:#2A3A40;color:#F1EDE4} #rpanel .dec{border-top-color:#2A3A40} #rpanel .dcard summary{color:#E5C58B}
+  #rpanel .mini{background:#1D2A30;border-color:#2A3A40;color:#F1EDE4;min-width:44px;min-height:40px}
+  #rpanel .rlog{max-height:420px;overflow:auto;margin-top:10px}
+  #rpanel .msg.steven{background:#16222A;border-color:#2A3A40;color:#F1EDE4} #rpanel .msg.steven b{color:#E5C58B}
+  #rpanel .msg.me{background:#C6A15B;color:#111A20}
+  #rpanel .rcomp{border-top-color:#2A3A40;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  #rpanel .rbtn.main{background:#C6A15B;color:#111A20;border-color:#C6A15B;min-height:46px}
+  #rpanel .sres{padding:8px 0;border-top:1px solid #2A3A40;font-size:13.5px;line-height:1.6}
+  #rpanel .assign{border-color:#C6A15B} #rpanel .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}
+  #rpanel label{font-size:12.5px;color:#A2B1B3;display:flex;flex-direction:column;gap:4px} #rpanel label.full{margin-top:10px}
+  #rpanel .login{max-width:420px;margin:30px auto;color:#F1EDE4} #rpanel .login p{color:#A2B1B3}
+  #rpanel .rnav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#16222A;border-top:1px solid #2A3A40;padding-bottom:env(safe-area-inset-bottom)}
+  #rpanel .rnav a{min-height:56px;display:grid;place-items:center;color:#A2B1B3;text-decoration:none;font-size:12.5px;font-weight:600}
+  #rpanel .rnav a:hover{color:#E5C58B}
+  @media (min-width:900px){ #rpanel .rnav{display:none} #rpanel .rscroll{padding-bottom:28px} }
+  #rpanel .bad{color:#F3A9A0}
+  #rpanel .rsearch{flex-direction:row!important}
+  @media (max-width:600px){ #rpanel .rsub{display:none} #rpanel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} #rpanel .kpi{padding:9px 11px} #rpanel .kv{font-size:21px} #rpanel .kpi.na .kv{font-size:15px;padding-top:3px} #rpanel .kh{display:none} #rpanel .rnew{flex:1 1 100%} #rpanel .rcard{padding:14px} }
 </style>
 <script type="importmap">
 { "imports": {
@@ -166,7 +240,7 @@
 <div id="scene"></div>
 <div id="labels"></div>
 <div class="bar">
-  <div class="brand">مجلس خلفان <small>المرحلة ١ • v6.5</small></div>
+  <div class="brand">مجلس خلفان <small>المرحلة ١ • v7.0</small></div>
   <button class="btn on" id="bMajlis">المجلس</button>
   <button class="btn" id="bCoffee">قهوة المغرب</button>
   <button class="btn" id="bTop">منظر علوي</button>
@@ -674,7 +748,7 @@ const roznaChars=[roznaSteven];
 const FN_URL='https://upmvonycmyqnuaswjojs.supabase.co/functions/v1/rozna';
 const MEMBERS=['michael','jennifer','christina','matthew','elizabeth'];
 const P_COL={green:'#3cb371',yellow:'#e0b13b',red:'#d9534f',blue:'#7aa6d6'}, P_LBL={green:'على المسار',yellow:'يحتاج دفعة',red:'متعثر',blue:'فكرة'};
-let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null;
+let RS={projects:[],tasks:[],messages:[],decisions:[],asks:[],pending:0,update:null}, rState='idle', rErr='', showDone=false, showAnswered=false, noteOpen=null, pickMode=null, timer=null, rq='', assignOpen=false;
 const MEM_NAME={michael:'مايكل',jennifer:'جنيفر',christina:'كرستينا',matthew:'ماثيو',elizabeth:'إليزابيث'};
 const ASK_ST={approved:'✅ وافقت',rejected:'❌ رفضت',noted:'📝 ملاحظتك',changes:'✏️ طلبت تعديل',deferred:'⏸️ أجّلت',clarify:'❓ طلبت توضيح'};
 const NEED_NOTE={noted:'اكتب ملاحظتك…',changes:'وش التعديل المطلوب؟',clarify:'وش اللي تبي توضيحه؟'};
@@ -731,21 +805,50 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawBoards);
 /* ---------- الواجهة ---------- */
 const rp=document.getElementById('rpanel'), rOpen=document.getElementById('ropen');
 const ERRS={net:'ما قدرت أوصل للروزنة. تأكد من الإنترنت.',locked:'محاولات كثيرة غلط. جرّب بعد ربع ساعة.',no_pin_set:'الرقم السري مو مركّب في Supabase بعد.'};
-function headHTML(){ return `<div class="rhead"><div class="avatar" style="--c:#E3A23B">س</div><div><h2>روزنة المدير العام</h2><p>أنت وستيفن بس — هو يوزّع على الفريق</p></div>${getPin()?'<button class="mini" id="rlock" title="قفل">🔒</button>':''}<button class="close" id="rclose" aria-label="تصغير">−</button></div>`; }
+function headHTML(){ return `<div class="rhead"><div class="rlogo">س</div><div><div class="rsub">STEVEN KHALFAN | EXECUTIVE OFFICE</div><h2>الروزنة</h2></div><span class="rsp"></span>${getPin()?'<button class="rico" id="rlock" aria-label="قفل الروزنة">🔒</button>':''}<button class="rico" id="rclose" aria-label="تصغير الروزنة">−</button></div>`; }
 function bindHead(){ const c=rp.querySelector('#rclose'); if(c) c.onclick=()=>{ rp.classList.remove('open'); rOpen.classList.add('show'); stopPoll(); };
   const l=rp.querySelector('#rlock'); if(l) l.onclick=()=>{ setPin(''); RS.messages=[]; renderRozna(); }; }
+const OPEN_ST=['doing','review','changes','blocked'];
+const PNAME=id=>(RS.projects.find(p=>p.id===id)||{}).name||'';
+function greet(){ const h=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Muscat',hour:'2-digit',hour12:false}); return h<12?'صباح الخير ستيفن':'مساء الخير ستيفن'; }
+function todayStr(){ return new Date().toLocaleString('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}); }
+function nextMeetings(){
+  const now=new Date(), mus=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Muscat'})), m=mus.getHours()*60+mus.getMinutes();
+  const list=[['☀️ قهوة الصبح',6*60+52],['🌙 قهوة المغرب',17*60+52]].concat([7,10,15,17].map(h=>['🔁 جولة الروزنة',h*60+47]));
+  const fmt=t=>{ const h=Math.floor(t/60), mi=t%60; return `${h>12?h-12:h}:${String(mi).padStart(2,'0')} ${h<12?'ص':'م'}`; };
+  const up=list.map(([n,t])=>({n,t,day:t>m?'اليوم':'بكرة'})).sort((a,b)=>(a.day===b.day?a.t-b.t:(a.day==='اليوم'?-1:1)));
+  const seen=new Set(); return up.filter(x=>!seen.has(x.n)&&seen.add(x.n)).map(x=>`${x.n} — ${x.day} ${fmt(x.t)}`);
+}
+function kpiHTML(){
+  const T=RS.tasks||[], pend=(RS.asks||[]).filter(a=>a.status==='pending').length;
+  const c=s=>T.filter(t=>s.includes(t.status)).length;
+  const k=[['المشاريع النشطة',RS.projects.length,'ولا مشروع متجمد',''],['ينتظر قرارك',pend,'في صندوق الاعتمادات','gold'],
+    ['قيد التنفيذ',c(OPEN_ST),'شغالة أو تحت المراجعة','blue'],['المكتملة',c(['done']),'بنتيجة محفوظة','green'],
+    ['المتعثرة',c(['blocked']),'تحتاج تدخل',c(['blocked'])?'red':''],['القرارات المفتوحة',RS.decisions.filter(d=>d.status==='active').length,'في سجل القرارات',''],
+    ['الإيرادات الشهرية','غير متوفر','المركز المالي','na'],['المخاطر الحرجة','غير متوفر','سجل المخاطر','na']];
+  return `<section class="kpis" aria-label="البطاقات التنفيذية">${k.map(([l,v,h,cl])=>`<div class="kpi ${cl}"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kh">${h}</div></div>`).join('')}</section>`;
+}
+function labHTML(){
+  const lt=(RS.tasks||[]).filter(t=>t.project==='lab'), la=(RS.asks||[]).filter(a=>a.status==='pending'&&a.project==='lab');
+  const open=lt.filter(t=>!CLOSED.includes(t.status)), done=lt.filter(t=>t.status==='done');
+  const who=[...new Set(open.map(t=>MEM_NAME[t.member]).filter(Boolean))];
+  return `<section class="rcard lab" id="r-lab"><div class="rk">⭐ الأولوية الأولى</div><h3>مختبر التداول</h3>
+    <p>${la.length?`${la.length} بنود تنتظر اعتمادك. `:''}${open.length?`${open.length} مهام مفتوحة، `:'ما فيه مهام مفتوحة الحين، '}${done.length} خلصت.</p>
+    ${who.length?`<div class="chips">${who.map(n=>`<span>${n}</span>`).join('')}</div>`:''}</section>`;
+}
 function asksHTML(){
-  const all=RS.asks||[], pend=all.filter(a=>a.status==='pending').sort((a,b)=>a.id-b.id), ans=all.filter(a=>a.status!=='pending');
-  const pname=id=>(RS.projects.find(p=>p.id===id)||{}).name||'';
-  const meta=a=>[pname(a.project),MEM_NAME[a.member]].filter(Boolean).join(' • ');
-  const link=a=>safeUrl(a.link)?`<div><a href="${esc(a.link)}" target="_blank" rel="noopener">🔗 افتح</a></div>`:'';
-  return `<details class="acard" open><summary>❓ ينتظر قرارك ${pend.length?`<span class="cnt">${pend.length}</span>`:''}</summary>
-    ${pend.map(a=>`<div class="ask" data-ask="${a.id}"><div>${a.priority?`<span class="pri" style="--p:${PRI[a.priority]||'#999'}">${esc(a.priority)}</span>`:''}${esc(a.body)}</div><div class="meta">${esc(meta(a))}${a.due?' • 📅 '+esc(a.due):''}</div>${link(a)}
-      ${(a.reason||a.recommendation||a.alternatives||a.cost||a.risks)?`<details class="adet"><summary>التفاصيل</summary>${[['ليش يحتاج قرارك',a.reason],['التوصية',a.recommendation],['البدائل',a.alternatives],['التكلفة',a.cost],['المخاطر',a.risks]].filter(x=>x[1]).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</details>`:''}
-      <div class="btns"><button class="ok" data-v="approved">✓ موافق</button><button class="no" data-v="rejected">✗ رفض</button><button data-v="more">⋯ خيارات</button></div>
-      ${noteOpen===a.id?`<div class="btns"><button data-v="pick:changes">✏️ طلب تعديل</button><button data-v="deferred">⏸️ تأجيل</button><button data-v="pick:clarify">❓ توضيح</button><button data-v="pick:noted">📝 ملاحظة</button></div>${pickMode?`<textarea rows="2" placeholder="${NEED_NOTE[pickMode]}"></textarea><div class="btns"><button class="ok" data-v="${pickMode}">أرسل</button></div>`:''}`:''}</div>`).join('')||'<p class="empty">ما فيه شي ينتظرك الحين 👌</p>'}
-    ${ans.length?`<button class="linkb" id="rshowans">${showAnswered?'إخفاء':'عرض'} اللي رديت عليه (${ans.length})</button>${showAnswered?ans.map(a=>`<div class="ask answered"><div>${esc(a.body)}</div><div class="meta"><span class="st">${ASK_ST[a.status]||''}</span>${a.answer?' — '+esc(a.answer):''}</div></div>`).join(''):''}`:''}
-  </details>`;
+  const all=RS.asks||[], pend=all.filter(a=>a.status==='pending').sort((a,b)=>(a.project==='lab'?0:1)-(b.project==='lab'?0:1)||a.id-b.id), ans=all.filter(a=>a.status!=='pending');
+  const meta=a=>[PNAME(a.project),MEM_NAME[a.member],a.due?'📅 '+a.due:''].filter(Boolean).join(' · ');
+  const link=a=>safeUrl(a.link)?`<a class="alink" href="${esc(a.link)}" target="_blank" rel="noopener">🔗 افتح المخرج</a>`:'';
+  const det=a=>[['ليش يحتاج قرارك',a.reason],['التوصية',a.recommendation],['البدائل',a.alternatives],['التكلفة',a.cost],['المخاطر',a.risks]].filter(x=>x[1]);
+  return `<section class="rcard" id="r-asks"><div class="rtitle"><h3>❓ ينتظر قرارك ${pend.length?`<span class="cnt">${pend.length}</span>`:''}</h3>${pend.length?`<span class="rmeta">تقريبًا ${Math.max(2,Math.ceil(pend.length))} دقايق</span>`:''}</div>
+    ${pend.map(a=>`<article class="ask" data-ask="${a.id}"><div class="arow">${a.priority?`<span class="pri" style="--p:${PRI[a.priority]||'#A2B1B3'}">${esc(a.priority)}</span>`:''}<span class="rmeta">${esc(meta(a))}</span></div>
+      <div class="atx">${esc(a.body)}</div>${link(a)}
+      ${det(a).length?`<details class="adet"><summary>التفاصيل</summary><div class="dgrid">${det(a).map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</div></details>`:''}
+      <div class="btns"><button class="ok" data-v="approved">✓ اعتماد</button><button class="no" data-v="rejected">✗ رفض</button><button data-v="more" aria-label="خيارات أكثر">⋯ خيارات</button></div>
+      ${noteOpen===a.id?`<div class="btns"><button data-v="pick:changes">✏️ طلب تعديل</button><button data-v="deferred">⏸️ تأجيل</button><button data-v="pick:clarify">❓ توضيح</button><button data-v="pick:noted">📝 ملاحظة</button></div>${pickMode?`<textarea rows="2" placeholder="${NEED_NOTE[pickMode]}"></textarea><div class="btns"><button class="ok" data-v="${pickMode}">أرسل</button></div>`:''}`:''}</article>`).join('')||'<p class="empty">ما فيه شي ينتظرك الحين 👌</p>'}
+    ${ans.length?`<button class="linkb" id="rshowans">${showAnswered?'إخفاء':'عرض'} اللي رديت عليه (${ans.length})</button>${showAnswered?ans.map(a=>`<div class="ask answered"><div class="atx">${esc(a.body)}</div><div class="rmeta">${ASK_ST[a.status]||''}${a.answer?' — '+esc(a.answer):''}</div></div>`).join(''):''}`:''}
+  </section>`;
 }
 function bindAsks(){
   rp.querySelectorAll('[data-ask]').forEach(card=>{ const id=+card.dataset.ask;
@@ -760,44 +863,103 @@ function bindAsks(){
 }
 function projectsHTML(){
   const ps=RS.projects||[]; if(!ps.length) return '';
-  return `<details class="pcard"><summary>📁 المشاريع وروابطها (${ps.length})</summary>
-    ${ps.map(p=>`<div class="proj"><span class="pd" style="background:${P_COL[p.status]||'#999'}"></span><span class="pn">${esc(p.name)}${p.description?`<small class="pdesc">${esc(p.description)}</small>`:''}</span>${safeUrl(p.link)?`<a href="${esc(p.link)}" target="_blank" rel="noopener">🔗 افتح</a>`:'<span class="na">غير متوفر</span>'}</div>`).join('')}
-  </details>`;
+  return `<section class="rcard" id="r-projects"><h3>📁 حالة المشاريع</h3><div class="pgrid">
+    ${ps.map(p=>{ const ts=(RS.tasks||[]).filter(t=>t.project===p.id), open=ts.filter(t=>!CLOSED.includes(t.status)).length, bl=ts.filter(t=>t.status==='blocked').length;
+      return `<div class="pbox"><div class="pn"><span class="pd" style="background:${P_COL[p.status]||'#A2B1B3'}"></span><b>${esc(p.name)}</b></div>
+      <div class="rmeta">${P_LBL[p.status]||'—'} · ${open} مفتوحة${bl?` · ⛔ ${bl} متعثرة`:''}</div>
+      ${p.description?`<div class="pdesc">${esc(p.description)}</div>`:''}
+      ${safeUrl(p.link)?`<a href="${esc(p.link)}" target="_blank" rel="noopener">🔗 افتح</a>`:''}</div>`; }).join('')}
+  </div></section>`;
+}
+function teamHTML(){
+  const st=m=>{ const ts=(RS.tasks||[]).filter(t=>t.member===m), f=s=>ts.find(t=>t.status===s), a=(RS.asks||[]).find(x=>x.status==='pending'&&x.member===m);
+    const cut=s=>s.length>46?s.slice(0,46)+'…':s;
+    if(f('blocked')) return '⛔ متعثر: '+cut(f('blocked').text);
+    if(f('doing')||f('changes')) return '⏳ يشتغل على: '+cut((f('doing')||f('changes')).text);
+    if(f('review')) return '👀 تحت مراجعتك: '+cut(f('review').text);
+    if(a) return '⌛ ينتظر اعتمادك: '+cut(a.body.replace(/^خطة الأسبوع \d+\/10 — [^:]+: /,''));
+    if(f('new')) return '📌 مكلّف: '+cut(f('new').text);
+    return '✅ متاح'; };
+  return `<section class="rcard" id="r-team"><h3>👥 الفريق الحين</h3>${MEMBERS.map(m=>{ const t=BY[m];
+    return `<div class="mem2"><i style="background:${t.color}">${t.name[0]}</i><div><b>${t.name.split(' ')[0]} — ${t.role}${t.trial?' (تجربة)':''}</b><span>${esc(st(m))}</span></div></div>`; }).join('')}</section>`;
+}
+function sideHTML(){
+  return `<section class="rcard"><h3>☕ الاجتماعات</h3><div class="lines">${nextMeetings().map(x=>`<div>${x}</div>`).join('')}</div></section>
+  <section class="rcard fin"><h3>💰 المركز المالي</h3><div class="lines"><div>الإيرادات الشهرية: غير متوفر</div><div>المصروفات الشهرية: غير متوفر</div><div>التجديدات القادمة: غير متوفر</div></div><p class="rmeta">ماثيو يعبيها لما توصله أرقامك الحقيقية.</p></section>`;
+}
+function stevenHTML(){
+  const active=RS.decisions.filter(d=>d.status==='active'), done=RS.decisions.filter(d=>d.status!=='active'), upd=RS.update;
+  return `<section class="rcard" id="r-steven"><h3>💬 ستيفن</h3>
+    <div class="ucard"><b>📋 آخر أبديت</b>${upd?`<span>${fmtT(upd.created_at)}</span><div class="ubody">${esc(upd.body).replace(/\n/g,'<br>')}</div>`:'<div class="ubody muted">أول أبديت يوصلك في الجولة الجاية.</div>'}</div>
+    <details class="dcard" ${active.length?'open':''}><summary>✅ القرارات المفتوحة (${active.length})</summary>
+      ${active.map(d=>`<div class="dec"><span>${esc(d.body)}</span><button class="mini" data-dd="${d.id}" aria-label="تم التنفيذ">✓</button></div>`).join('')||'<p class="empty">ما فيه قرارات مفتوحة.</p>'}
+      ${done.length?`<button class="linkb" id="rshowdone">${showDone?'إخفاء':'عرض'} المنفّذة (${done.length})</button>${showDone?done.map(d=>`<div class="dec done"><span>${esc(d.body)}</span></div>`).join(''):''}`:''}
+    </details>
+    <div class="rlog" id="rlog">${RS.messages.slice(-30).map(m=>`<div class="msg ${m.sender==='me'?'me':'steven'}">${m.sender!=='me'?'<b>⭐ ستيفن</b>':''}<div>${esc(m.body).replace(/\n/g,'<br>')}</div><small>${fmtT(m.created_at)}</small></div>`).join('')||'<p class="empty">ابدأ الكلام مع ستيفن: قرار، أبديت، أو طلب.</p>'}
+      ${RS.pending?`<div class="msg steven busy"><b>⭐ ستيفن</b>استلمت ✓ برد عليك وأوزّع على الفريق في الجولة الجاية.</div>`:''}</div>
+    <div class="rcomp"><textarea id="rtext" rows="2" aria-label="رسالة لستيفن" placeholder="اكتب لستيفن… قرار، أبديت، أو طلب"></textarea>
+      <button class="rbtn main" id="rsend" ${rState==='sending'?'disabled':''}>${rState==='sending'?'…':'أرسل لستيفن ←'}</button></div>
+  </section>`;
+}
+function assignHTML(){
+  if(!assignOpen) return '';
+  return `<section class="rcard assign" id="r-assign"><h3>📌 تكليف جديد</h3><p class="rmeta">يوصل لستيفن، وهو يسجّله ويوزّعه في الجولة الجاية.</p>
+    <div class="fgrid"><label>العضو<select id="aw"><option value="">ستيفن يختار</option>${MEMBERS.map(m=>`<option value="${m}">${BY[m].name}</option>`).join('')}</select></label>
+    <label>المشروع<select id="ap"><option value="">—</option>${RS.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label>
+    <label>الأولوية<select id="apr"><option>عالية</option><option selected>متوسطة</option><option>منخفضة</option></select></label>
+    <label>الموعد<input id="ad" type="date"></label></div>
+    <label class="full">المطلوب<textarea id="at" rows="2" placeholder="وش تبي ينسوّى بالضبط؟"></textarea></label>
+    <label class="full">المخرج النهائي<input id="ao" placeholder="مثال: مستند صفحتين، تصميم، جدول…"></label>
+    <div class="btns"><button class="ok" id="asend">أرسل التكليف</button><button id="acancel">إلغاء</button></div></section>`;
+}
+function searchHTML(){
+  const q=rq.trim(); if(!q) return '';
+  const has=s=>String(s||'').includes(q), cut=s=>{ s=String(s); return s.length>120?s.slice(0,120)+'…':s; };
+  const res=[].concat(
+    (RS.asks||[]).filter(a=>has(a.body)).map(a=>['❓ بند اعتماد',a.body]),
+    (RS.tasks||[]).filter(t=>has(t.text)).map(t=>['📌 مهمة · '+(MEM_NAME[t.member]||''),t.text]),
+    RS.decisions.filter(d=>has(d.body)).map(d=>['✅ قرار',d.body]),
+    RS.projects.filter(p=>has(p.name)||has(p.description)).map(p=>['📁 مشروع',p.name]),
+    RS.messages.filter(m=>has(m.body)).map(m=>['💬 رسالة',m.body])).slice(0,30);
+  return `<section class="rcard"><h3>🔎 نتائج «${esc(q)}» (${res.length})</h3>${res.map(([k,v])=>`<div class="sres"><span class="rmeta">${k}</span><div>${esc(cut(v))}</div></div>`).join('')||'<p class="empty">ما لقيت شي.</p>'}</section>`;
 }
 function renderRozna(){
   if(!getPin()||rErr==='bad_pin'||rErr==='need_pin'){
-    rp.innerHTML=headHTML()+`<div class="rbody"><div class="login"><h3>🔒 الرقم السري</h3><p>اكتب رقم الروزنة. مرة وحدة بس لكل جهاز.</p>
-      <input id="rpin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+    rp.innerHTML=`<div class="rwrap">${headHTML()}<div class="login"><h3>🔒 الرقم السري</h3><p>اكتب رقم الروزنة. مرة وحدة بس لكل جهاز.</p>
+      <input id="rpin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="الرقم السري" placeholder="••••••">
       <button class="rbtn main" id="rgo">ادخل</button>${rErr==='bad_pin'?'<p class="bad">الرقم غلط، جرّب مرة ثانية.</p>':''}${ERRS[rErr]?`<p class="bad">${ERRS[rErr]}</p>`:''}</div></div>`;
     bindHead();
     const go=async()=>{ const v=rp.querySelector('#rpin').value.trim(); if(!v) return; setPin(v); rErr=''; rp.querySelector('#rgo').textContent='…'; await refresh(); if(!rErr) startPoll(); };
     rp.querySelector('#rgo').onclick=go; rp.querySelector('#rpin').onkeydown=e=>{ if(e.key==='Enter') go(); };
     return;
   }
-  const active=RS.decisions.filter(d=>d.status==='active'), done=RS.decisions.filter(d=>d.status!=='active');
-  const upd=RS.update;
-  rp.innerHTML=headHTML()+`<div class="rbody">
+  const keep=rp.querySelector('.rscroll')?.scrollTop, draft=rp.querySelector('#rtext')?.value||'';
+  rp.innerHTML=`<div class="rscroll"><div class="rwrap">${headHTML()}
+    <div class="rbar"><div class="rgreet">${greet()} <span>· ${todayStr()}</span></div>
+      <label class="rsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" aria-label="بحث شامل" placeholder="ابحث في المهام والقرارات والمشاريع…" value="${esc(rq)}"></label>
+      <button class="rnew" id="rnew">+ تكليف جديد</button></div>
     ${ERRS[rErr]?`<p class="bad">${ERRS[rErr]}</p>`:''}
-    <div class="ucard"><b>📋 آخر أبديت من ستيفن</b>${upd?`<span>${fmtT(upd.created_at)}</span><div class="ubody">${esc(upd.body).replace(/\n/g,'<br>')}</div>`:'<div class="ubody muted">أول أبديت يوصلك في جولة الصبح.</div>'}</div>
-    ${asksHTML()}
-    ${projectsHTML()}
-    <details class="dcard" ${active.length?'open':''}><summary>✅ القرارات (${active.length})</summary>
-      ${active.map(d=>`<div class="dec"><span>${esc(d.body)}</span><button class="mini" data-dd="${d.id}" title="تم">✓</button></div>`).join('')||'<p class="empty">ما فيه قرارات مفتوحة.</p>'}
-      ${done.length?`<button class="linkb" id="rshowdone">${showDone?'إخفاء':'عرض'} المنفّذة (${done.length})</button>${showDone?done.map(d=>`<div class="dec done"><span>${esc(d.body)}</span></div>`).join(''):''}`:''}
-    </details>
-    <div class="rlog" id="rlog">${RS.messages.map(m=>`<div class="msg ${m.sender==='me'?'me':'steven'}">${m.sender!=='me'?'<b>⭐ ستيفن</b>':''}<div>${esc(m.body).replace(/\n/g,'<br>')}</div><small>${fmtT(m.created_at)}</small></div>`).join('')||'<p class="empty">ابدأ الكلام مع ستيفن: قرار، أبديت، أو طلب.</p>'}
-      ${RS.pending?`<div class="msg steven busy"><b>⭐ ستيفن</b>استلمت ✓ برد عليك وأوزّع على الشباب في الجولة الجاية.</div>`:''}</div>
-  </div>
-  <div class="rcomp"><textarea id="rtext" rows="2" placeholder="اكتب لستيفن… قرار، أبديت، أو طلب"></textarea>
-    <div class="ract"><button class="rbtn main" id="rsend" ${rState==='sending'?'disabled':''}>${rState==='sending'?'…':'أرسل لستيفن ←'}</button></div></div>`;
+    ${assignHTML()}${searchHTML()}${kpiHTML()}
+    <div class="rcols"><div class="rmain">${asksHTML()}${projectsHTML()}${stevenHTML()}</div>
+      <div class="rside">${labHTML()}${teamHTML()}${sideHTML()}</div></div>
+  </div></div>
+  <nav class="rnav" aria-label="أقسام الروزنة"><a href="#r-asks">القرارات</a><a href="#r-lab">المختبر</a><a href="#r-projects">المشاريع</a><a href="#r-team">الفريق</a><a href="#r-steven">ستيفن</a></nav>`;
   bindHead();
-  rp.querySelector('#rsend').onclick=async()=>{ const ta=rp.querySelector('#rtext'); const v=ta.value.trim(); if(!v){ ta.focus(); return; } rState='sending'; renderRozna(); await refresh({action:'send',text:v}); rState='idle'; renderRozna(); };
+  const sc=rp.querySelector('.rscroll'); if(keep!=null) sc.scrollTop=keep;
+  rp.querySelectorAll('.rnav a').forEach(a=>a.onclick=e=>{ e.preventDefault(); rp.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth',block:'start'}); });
+  const ta=rp.querySelector('#rtext'); ta.value=draft;
+  rp.querySelector('#rsend').onclick=async()=>{ const v=ta.value.trim(); if(!v){ ta.focus(); return; } rState='sending'; renderRozna(); await refresh({action:'send',text:v}); rState='idle'; rp.querySelector('#rtext').value=''; renderRozna(); };
   rp.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>refresh({action:'decision',id:+b.dataset.dd,status:'done'}));
   const sd=rp.querySelector('#rshowdone'); if(sd) sd.onclick=()=>{ showDone=!showDone; renderRozna(); };
+  const qi=rp.querySelector('#rq'); let qt; qi.oninput=()=>{ clearTimeout(qt); qt=setTimeout(()=>{ rq=qi.value; renderRozna(); const n=rp.querySelector('#rq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); },350); };
+  rp.querySelector('#rnew').onclick=()=>{ assignOpen=!assignOpen; renderRozna(); if(assignOpen){ rp.querySelector('.rscroll').scrollTop=0; rp.querySelector('#at')?.focus(); } };
+  if(assignOpen){ rp.querySelector('#acancel').onclick=()=>{ assignOpen=false; renderRozna(); };
+    rp.querySelector('#asend').onclick=async()=>{ const g=id=>rp.querySelector(id).value.trim(); const t=g('#at'); if(!t){ rp.querySelector('#at').focus(); return; }
+      const w=g('#aw'), p=g('#ap'); const txt=`📌 تكليف جديد\nالعضو: ${w?BY[w].name:'ستيفن يختار'}\nالمشروع: ${p?PNAME(p):'—'}\nالأولوية: ${g('#apr')}\nالمطلوب: ${t}\nالمخرج النهائي: ${g('#ao')||'—'}\nالموعد: ${g('#ad')||'—'}`;
+      rp.querySelector('#asend').disabled=true; assignOpen=false; await refresh({action:'send',text:txt}); }; }
   bindAsks();
-  const bd=rp.querySelector('.rbody'); if(bd && !noteOpen && !(RS.asks||[]).some(a=>a.status==='pending')) bd.scrollTop=bd.scrollHeight;
 }
-function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!document.activeElement?.matches?.('#rtext')) refresh(); },60000); }
+function startPoll(){ stopPoll(); timer=setInterval(()=>{ if(!document.hidden&&rp.classList.contains('open')&&rState==='idle'&&noteOpen===null&&!assignOpen&&!document.activeElement?.matches?.('#rtext,#rq')) refresh(); },60000); }
 function stopPoll(){ if(timer) clearInterval(timer); timer=null; }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&rp.classList.contains('open')&&getPin()) refresh(); });
 function openRozna(){ renderRozna(); rp.classList.add('open'); rOpen.classList.remove('show'); if(getPin()){ refresh(); startPoll(); } }
