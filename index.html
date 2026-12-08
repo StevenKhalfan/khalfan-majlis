@@ -506,18 +506,18 @@ for(const sx of [-3.3,3.3]){ const sh=new THREE.Group(); const fr=mat(0x5a3820,{
   const lscr=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.25),new THREE.MeshBasicMaterial({map:canvasTex(704,400,(g,w,h)=>{ g.fillStyle='#0f1724'; g.fillRect(0,0,w,h); g.fillStyle='#b8913f'; g.font='700 40px "IBM Plex Sans Arabic"'; g.textAlign='right'; g.direction='rtl'; g.fillText('⚖️ الامتثال',w-28,62);
     ['مختبر التداول','محل','AI Minute'].forEach((t,i)=>{ g.fillStyle='rgba(255,255,255,.08)'; g.fillRect(24,96+i*92,w-48,72); g.fillStyle='#e8e0cf'; g.font='32px "IBM Plex Sans Arabic"'; g.fillText(t,w-48,142+i*92); });
     g.fillStyle='rgba(232,224,207,.55)'; g.font='24px "IBM Plex Sans Arabic"'; g.fillText('التفاصيل الحقيقية في الروزنة 🔒',w-28,h-20); })}));
-  at(lscr,-8.5,2.6,13.25); majlis.add(lscr); const lfr=box(2.3,1.35,0.06,dw); at(lfr,-8.5,2.6,13.2); majlis.add(lfr);
+  at(lscr,-8.5,2.2,13.25); majlis.add(lscr); const lfr=box(2.3,1.35,0.06,dw); at(lfr,-8.5,2.2,13.2); majlis.add(lfr);
   // أكاديمية فيكتوريا: شاشات تدريب، مكتبة، منصات تدريب، أخضر وبنفسجي
   const gw=mat(0x6b4a2c,{r:.55}), grn=mat(0x1F4D3A,{r:.7}), pur=mat(0x6B5B8C,{r:.6});
   ['خط الأساس','بنك الاختبارات','الأخطاء المتكررة'].forEach((t,i)=>{ const x=5.6+i*2.9;
     const p=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.3),new THREE.MeshBasicMaterial({map:canvasTex(640,350,(g,w,h)=>{ g.fillStyle='#0f1f19'; g.fillRect(0,0,w,h); g.fillStyle='#9d8ac8'; g.fillRect(0,0,w,8); g.fillStyle='#e8e0cf'; g.font='700 40px "IBM Plex Sans Arabic"'; g.textAlign='right'; g.direction='rtl'; g.fillText(t,w-26,72);
       g.fillStyle='rgba(232,224,207,.55)'; g.font='26px "IBM Plex Sans Arabic"'; g.fillText('النتائج الحقيقية في الروزنة 🔒',w-26,h-26); })}));
-    at(p,x,2.6,13.25); majlis.add(p); const fr=box(2.5,1.4,0.06,gw); at(fr,x,2.6,13.2); majlis.add(fr); const st=box(0.08,1.95,0.08,gw); at(st,x,0.97,13.2); majlis.add(st); });
+    at(p,x,2.2,13.25); majlis.add(p); const fr=box(2.5,1.4,0.06,gw); at(fr,x,2.2,13.2); majlis.add(fr); const st=box(0.08,1.55,0.08,gw); at(st,x,0.77,13.2); majlis.add(st); });
   const vsh=box(0.45,2.2,2.8,gw); at(vsh,15.2,1.1,16.4); majlis.add(vsh);
   for(let row=0;row<4;row++) for(let b=0;b<11;b++){ const bk=box(0.3,0.44,0.18,[grn,pur,gold,mat(0xefe6d2)][(b+row)%4]); at(bk,15.0,0.32+row*0.52,15.25+b*0.21); majlis.add(bk); }
   for(let i=0;i<3;i++){ const pod=cyl(0.35,0.35,0.06,grn,24); at(pod,12.2+i*0.95,0.03,19.4); majlis.add(pod); const orb=sph(0.12,mat(0x9d8ac8,{e:0x6B5B8C,ei:0.7})); at(orb,12.2+i*0.95,0.45,19.4); majlis.add(orb); }
-  const vb=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.9),new THREE.MeshBasicMaterial({map:signTex('أكاديمية الوكلاء','#1F4D3A','#efe6d2')})); at(vb,8.5,4.1,13.25); majlis.add(vb);
-  const lb=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.9),new THREE.MeshBasicMaterial({map:signTex('الغرفة القانونية','#1B2A41','#efe6d2')})); at(lb,-8.5,4.1,13.25); majlis.add(lb);
+  const vb=new THREE.Mesh(new THREE.PlaneGeometry(3.4,0.72),new THREE.MeshBasicMaterial({map:signTex('أكاديمية الوكلاء','#1F4D3A','#efe6d2')})); at(vb,8.5,3.55,13.25); majlis.add(vb);
+  const lb=new THREE.Mesh(new THREE.PlaneGeometry(3.4,0.72),new THREE.MeshBasicMaterial({map:signTex('الغرفة القانونية','#1B2A41','#efe6d2')})); at(lb,-8.5,3.55,13.25); majlis.add(lb);
 }
 // لمسات بسيطة لكل محطة (مرتبة)
 const dallaG=new THREE.Group(); { const b=cyl(0.12,0.2,0.32,brass); at(b,0,0.16,0); dallaG.add(b); const n=cyl(0.045,0.12,0.18,brass); at(n,0,0.41,0); dallaG.add(n);
@@ -1319,9 +1319,9 @@ function viewFor(m){
   const k=clamp(1.85/asp,1,3.4), k2=clamp(1.6/asp,1,2.6);
   const hh=Math.atan(Math.tan(camera.fov*Math.PI/360)*asp);
   if(m==='rozna') return asp<1 ? {pos:[RX,4.6,12.5],target:[RX,-0.9,-1.6]} : (innerWidth>=900 ? {pos:[RX+2.6,4.6,8.6],target:[RX+2.6,1.2,-2]} : {pos:[RX,4.6,8.6],target:[RX,1.2,-2]});
-  if(asp<1 && m==='majlis'){ const d=12.6/Math.tan(hh), el=0.98; return {pos:[0,0.6+d*Math.sin(el),4.2+d*Math.cos(el)],target:[0,0.6,4.2]}; }
+  if(asp<1 && m==='majlis'){ const d=13.4/Math.tan(hh), el=0.98; return {pos:[0,0.6+d*Math.sin(el),5.6+d*Math.cos(el)],target:[0,0.6,5.6]}; }
   if(asp<1 && m==='coffee'){ const d=4.9/Math.tan(hh), el=0.8; return {pos:[120,0.6+d*Math.sin(el),-0.3+d*Math.cos(el)],target:[120,0.6,-0.3]}; }
-  if(m==='majlis') return {pos:[0,15.5*k,6+23.5*k],target:[0,0.6,4.2]};
+  if(m==='majlis') return {pos:[0,17*k,8.5+25.5*k],target:[0,0.6,5.6]};
   if(m==='top') return {pos:[0,40*clamp(1.4/asp,1,2.4),4.21],target:[0,0,4.2]};
   return {pos:[120,7.2*k2,9.8*k2],target:[120,0.6,-0.6]};
 }
