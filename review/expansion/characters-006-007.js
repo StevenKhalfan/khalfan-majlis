@@ -99,13 +99,13 @@ const ANG=a=>[Math.sin(a),Math.cos(a)];
 function charShots(v){ const out={}; const o=makeVariant(v);
   const [s0,c0]=ANG(0), [s1,c1]=ANG(0.7);
   out.full_front=shot(o,{pos:[s0*7.2,1.6,c0*7.2],target:[0,1.25,0]}); out.full_34=shot(o,{pos:[s1*7.2,1.6,c1*7.2],target:[0,1.25,0]});
-  out.close_front=shot(o,{pos:[s0*2.6,2.55,c0*2.6],target:[0,2.3,0]}); out.close_34=shot(o,{pos:[s1*2.6,2.55,c1*2.6],target:[0,2.3,0]}); return out; }
+  out.close_front=shot(o,{pos:[s0*4.4,2.6,c0*4.4],target:[0,2.2,0]}); out.close_34=shot(o,{pos:[s1*4.4,2.6,c1*4.4],target:[0,2.2,0]}); return out; }
 window.__build=function(){ const OUT={chars:{},team:null,offices:{},seats:null};
   for(const v of ['AK-01','AK-02','VK-01','VK-02']) OUT.chars[v]=charShots(v);
-  const team=new THREE.Group(); ['michael','jennifer','steven','elizabeth','christina','matthew'].forEach((id,i)=>{ const c=makeCharacter(id); c.position.set(-6.25+i*1.6,0,0); team.add(c); });
-  [['AK-01',3.35],['VK-01',4.95]].forEach(([v,x])=>{ const c=makeVariant(v); c.position.set(x,0,0); team.add(c); });
+  const team=new THREE.Group(); ['michael','jennifer','steven','elizabeth','christina','matthew'].forEach((id,i)=>{ const c=makeCharacter(id); c.position.set(-5.6+i*1.6,0,0); team.add(c); });
+  [['AK-01',4.0],['VK-01',5.6]].forEach(([v,x])=>{ const c=makeVariant(v); c.position.set(x,0,0); team.add(c); });
   team.children.forEach(c=>{ c.traverse(o=>{ if(o.userData&&o.userData.drone) o.visible=false; }); }); team.children.forEach(c=>{ if(c.userData.drone) c.userData.drone.visible=false; });
-  OUT.team=shot(team,{w:1280,h:440,pos:[0,2.2,15],target:[0,1.2,0],fov:34});
+  OUT.team=shot(team,{w:1280,h:440,pos:[0,1.9,10.5],target:[0,1.35,0],fov:30});
   OUT.offices.alex=shot(legalChamber(),{w:960,h:620,pos:[3.2,4.6,7.6],target:[-0.4,1.0,-0.6],bg:0x2a1f17,fov:42});
   OUT.offices.vic=shot(agentAcademy(),{w:960,h:620,pos:[-3.2,4.6,7.6],target:[0.4,1.0,-0.6],bg:0x1a221d,fov:42});
   OUT.seats=shot(seatScene(),{w:960,h:620,pos:[0,8.5,9.5],target:[0,0.4,0.6],bg:0x3a2a1e,fov:40});
