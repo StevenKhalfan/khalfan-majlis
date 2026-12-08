@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينات ألكسندر وفيكتوريا — مسودة مراجعة</title>
+<style>
+:root{--bg:#14100c;--card:#1f1913;--line:#3a2f24;--ink:#f3ead8;--mut:#b9a98f;--gold:#d9a441;--navy:#1B2A41;--grn:#1F4D3A;--pur:#6B5B8C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:20px 16px 80px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 10px;border-right:4px solid var(--gold);padding-right:10px}
+.note{background:#2a1f15;border:1px solid #5a4126;border-radius:10px;padding:10px 14px;color:#e9d3a8;font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:#3a2f24;color:var(--mut);margin-inline-start:6px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.shot{background:repeating-conic-gradient(#2a221a 0 25%,#231c15 0 50%) 0 0/22px 22px;border-radius:10px;width:100%;display:block}
+.cap{font-size:12.5px;color:var(--mut);text-align:center;margin-top:4px}
+.opt h3{margin:0 0 6px;font-size:17px}.opt .id{color:var(--gold);font-weight:700}
+.sw{display:flex;gap:6px;margin:6px 0}.sw i{width:26px;height:26px;border-radius:6px;border:1px solid #0004;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;vertical-align:top}th{color:var(--gold);font-weight:600}
+.pick{border:2px solid var(--gold)}
+.rz{background:#0f1218;border:1px solid #2a3344;border-radius:16px;padding:14px;color:#e6e9ef}
+.rz h4{margin:0 0 8px;font-size:16px}.rz .row{display:flex;gap:10px;flex-wrap:wrap}
+.tile{flex:1 1 160px;background:#161b24;border:1px solid #263042;border-radius:12px;padding:10px}
+.tile b{display:block;font-size:12px;color:#8a93a3;font-weight:500}.tile span{font-size:15px}
+.na{color:#8a93a3}.pill{font-size:11px;padding:1px 7px;border-radius:99px;background:#263042;color:#aab4c4}
+.demo{float:left;font-size:11px;background:#5a4126;color:#f3d9a8;border-radius:99px;padding:1px 8px}
+.mc{display:flex;gap:10px;align-items:center;background:#161b24;border:1px solid #263042;border-radius:12px;padding:10px;flex:1 1 260px}
+.mc img{width:64px;height:84px;object-fit:cover;border-radius:10px;background:#222}
+#status{position:sticky;top:0;background:#14100ccc;backdrop-filter:blur(6px);padding:6px 0;font-size:13px;color:var(--mut);z-index:5}
+</style></head><body><div class="wrap">
+<div id="status">جاري رسم المعاينات…</div>
+<h1>معاينات ألكسندر خلفان وفيكتوريا خلفان</h1>
+<div class="note">مسودة للمراجعة فقط — <b>غير مدمجة في المجلس ولا الروزنة</b>. الشخصيات مرسومة بنفس محرك شخصيات المجلس (Three.js، نفس الرأس والعيون والدشداشة والحجاب). الصور تُرسم في متصفحك عند فتح الصفحة؛ الخلفية شفافة في لقطات الشخصيات. أي رقم أو نتيجة تظهر في الشاشات «بيانات توضيحية» أو «غير متوفر».</div>
+
+<h2>1. اللوحة المرجعية والاتجاه المقترح</h2>
+<div class="card"><img class="shot" id="team" alt="الفريق مع العضوين المقترحين"><div class="cap">الفريق الحالي (مايكل، جنيفر، ستيفن، إليزابيث، كرستينا، ماثيو) + AK-01 وVK-01 على اليسار، بنفس المقياس والإضاءة</div>
+<table style="margin-top:10px"><tr><th>العنصر</th><th>ألكسندر (006) — CLO</th><th>فيكتوريا (007) — CALDO</th></tr>
+<tr><td>الزي</td><td>دشداشة بيضاء/عاجية + مصر كحلي/فحمي (بدون غترة أو عقال أو بدلة)</td><td>لبس عُماني محتشم + شيلة، أخضر داكن وعاجي ولمسة بنفسجي هادئة</td></tr>
+<tr><td>الأداة المميزة</td><td>ملف عقود كحلي بمشبك نحاسي</td><td>تابلت نتائج اختبار (VK-01) أو كرة «وكيل» للتدريب (VK-02)</td></tr>
+<tr><td>الألوان</td><td><div class="sw"><i style="background:#1B2A41"></i><i style="background:#3a3f47"></i><i style="background:#fdfcf9"></i><i style="background:#b8913f"></i></div></td><td><div class="sw"><i style="background:#1F4D3A"></i><i style="background:#EFE6D2"></i><i style="background:#6B5B8C"></i><i style="background:#b8913f"></i></div></td></tr>
+<tr><td>اللون في المجلس</td><td>#1B2A41 (لا يتعارض مع كحلي مايكل #1F4E79 بس قريب — راجع القرار)</td><td>#1F4D3A (قريب من أخضر كرستينا #2F6B5A — البنفسجي يميّزها)</td></tr></table></div>
+
+<h2>2. ألكسندر — الخياران AK-01 وAK-02</h2>
+<div id="alex"></div>
+<h2>3. فيكتوريا — الخياران VK-01 وVK-02</h2>
+<div id="vic"></div>
+
+<h2>لوحة المقارنة والترشيح</h2>
+<div class="card"><div class="grid g4" id="cmp"></div>
+<table style="margin-top:10px"><tr><th>الخيار</th><th>الفرق</th><th>مع</th><th>ضد</th></tr>
+<tr><td>AK-01</td><td>دشداشة بيضاء + مصر فاتح بنقش كحلي + نظارة + سكسوكة</td><td>هادئ وقريب من ستيفن ومايكل؛ يقرأ بسرعة كـ«مستشار»</td><td>قد يشبه مايكل من بعيد بسبب النظارة</td></tr>
+<tr><td>AK-02</td><td>دشداشة عاجية + بشت كحلي بحافة ذهبية + مصر فحمي + لحية كاملة</td><td>حضور رسمي قوي، مميز تمامًا عن البقية</td><td>البشت رسمي جدًا للجلسة اليومية، ولحية كاملة مثل ماثيو</td></tr>
+<tr><td>VK-01</td><td>ثوب أخضر داكن + شيلة عاجية بحافة بنفسجية + تابلت اختبارات</td><td>ألوان واضحة ومختلفة عن كرستينا (شيلتها خضراء وثوبها أخضر)</td><td>التابلت قريب من أداة كرستينا</td></tr>
+<tr><td>VK-02</td><td>ثوب عاجي + لحاف أخضر + شيلة خضراء بحافة بنفسجية + نظارة + كرة وكيل</td><td>الكرة تعبّر عن «أكاديمية الوكلاء» مباشرة</td><td>النظارة مثل إليزابيث، والشيلة الخضراء تقربها من كرستينا</td></tr></table>
+<p><b>الترشيح:</b> <b>AK-02</b> لألكسندر و<b>VK-01</b> لفيكتوريا. السبب العملي: في المجلس تُرى الشخصيات من بعيد على الجوال، فالمعيار الأول هو التمييز عن الأعضاء الحاليين — البشت يميز ألكسندر عن مايكل، والشيلة العاجية مع الثوب الأخضر تميز فيكتوريا عن كرستينا وإليزابيث. <span class="tag">القرار لك</span></p></div>
+
+<h2>4–5. معاينة المكتبين (مقترح)</h2>
+<div class="grid g2"><div class="card"><img class="shot" id="o_alex"><div class="cap">Khalfan Legal Chamber — خشب داكن، مكتبة قانونية، كحلي وفحمي، ميزان بسيط، ملفات عقود، شاشة امتثال (توضيحية)</div></div>
+<div class="card"><img class="shot" id="o_vic"><div class="cap">Khalfan AI Agent Academy — شاشات نتائج (فارغة: «غير متوفر»)، مكتبة، منصات تدريب، أخضر داكن ولمسات بنفسجية</div></div></div>
+
+<h2>6. موضع المقعدين (قهوة الصبح والمغرب) + توزيع المجلس</h2>
+<div class="grid g2"><div class="card"><img class="shot" id="seats"><div class="cap">المقعدان في الضلع الجنوبي يمين ويسار إليزابيث (x = ±1.8). <b>ما تغيّر مكان أي عضو حالي.</b> الحلقات الملونة تشير للمقعدين الجديدين.</div></div>
+<div class="card"><svg viewBox="0 0 340 300" style="width:100%;background:#1f1913;border-radius:10px" font-family="sans-serif" font-size="10">
+<rect x="10" y="10" width="320" height="240" fill="#3a2f24" stroke="#5a4126"/><text x="170" y="24" fill="#b9a98f" text-anchor="middle">المجلس الحالي 32×24</text>
+<rect x="120" y="30" width="100" height="62" fill="#E3A23B55" stroke="#E3A23B"/><text x="170" y="64" fill="#fff" text-anchor="middle">ستيفن</text>
+<rect x="15" y="73" width="90" height="66" fill="#1F4E7955" stroke="#1F4E79"/><text x="60" y="110" fill="#fff" text-anchor="middle">مايكل</text>
+<rect x="15" y="163" width="90" height="66" fill="#6E4AA855" stroke="#6E4AA8"/><text x="60" y="200" fill="#fff" text-anchor="middle">جنيفر</text>
+<rect x="235" y="73" width="90" height="66" fill="#2F6B5A55" stroke="#2F6B5A"/><text x="280" y="110" fill="#fff" text-anchor="middle">كرستينا</text>
+<rect x="235" y="163" width="90" height="66" fill="#6B422655" stroke="#6B4226"/><text x="280" y="200" fill="#fff" text-anchor="middle">ماثيو</text>
+<rect x="130" y="197" width="80" height="46" fill="#7A2E3A55" stroke="#7A2E3A"/><text x="170" y="224" fill="#fff" text-anchor="middle">إليزابيث</text>
+<rect x="125" y="110" width="90" height="60" fill="none" stroke="#b9a98f" stroke-dasharray="3 3"/><text x="170" y="144" fill="#b9a98f" text-anchor="middle">الجلسة</text>
+<rect x="30" y="252" width="120" height="44" fill="#1B2A4155" stroke="#4a78c2" stroke-dasharray="4 3"/><text x="90" y="278" fill="#fff" text-anchor="middle">ألكسندر (جناح جديد)</text>
+<rect x="190" y="252" width="120" height="44" fill="#1F4D3A55" stroke="#9d8ac8" stroke-dasharray="4 3"/><text x="250" y="278" fill="#fff" text-anchor="middle">فيكتوريا (جناح جديد)</text></svg>
+<div class="cap">المساحة الحالية ما تكفي مكتبين بحجم المكاتب الحالية (9×6.6) بدون تحريك أحد. <b>المقترح:</b> توسيع عمق المجلس من 24 إلى 32 وإضافة صف خلفي للمكتبين، بدون تحريك أي عضو. <b>لم يُطبَّق.</b></div></div></div>
+
+<h2>7. بطاقتا العضوين داخل الروزنة</h2>
+<div class="rz"><div class="row">
+<div class="mc"><img id="mc_a"><div><b>ألكسندر خلفان</b> <span class="pill">006 · CLO</span><div class="na">الحالة: غير مفعّل — ينتظر اعتمادك</div><div class="na">المهام المفتوحة: 0 · آخر مخرج: غير متوفر</div><div class="na">مستوى التشغيل: 1 (معرّف بالتعليمات)</div></div></div>
+<div class="mc"><img id="mc_v"><div><b>فيكتوريا خلفان</b> <span class="pill">007 · CALDO</span><div class="na">الحالة: غير مفعّلة — تنتظر اعتمادك</div><div class="na">المهام المفتوحة: 0 · آخر مخرج: غير متوفر</div><div class="na">مستوى التشغيل: 1 (معرّفة بالتعليمات)</div></div></div></div></div>
+
+<h2>8. Legal Command Center <span class="tag">تصميم واجهة — غير منفذ</span></h2>
+<div class="rz"><span class="demo">بيانات توضيحية</span><h4>⚖️ مركز القيادة القانوني</h4>
+<div class="row"><div class="tile"><b>مخاطر قانونية حرجة</b><span class="na">غير متوفر</span></div><div class="tile"><b>عقود تنتظر المراجعة</b><span class="na">غير متوفر</span></div><div class="tile"><b>التزامات خلال 30 يوم</b><span class="na">غير متوفر</span></div><div class="tile"><b>مصادر رسمية متحقق منها</b><span class="na">غير متوفر</span></div></div>
+<table style="margin-top:10px"><tr><th>المشروع</th><th>المصفوفة التنظيمية</th><th>آخر مراجعة</th><th>الحالة</th></tr>
+<tr><td>⭐ مختبر التداول</td><td>أولوية أولى — تعليمي فقط، بدون توصيات</td><td class="na">لم تتم</td><td><span class="pill">ينتظر التفعيل</span></td></tr>
+<tr><td>محل</td><td>امتثال الموردين وعقودهم</td><td class="na">لم تتم</td><td><span class="pill">ينتظر التفعيل</span></td></tr>
+<tr><td>AI Minute</td><td>امتثال التسويق والملكية الفكرية</td><td class="na">لم تتم</td><td><span class="pill">ينتظر التفعيل</span></td></tr></table>
+<div class="row" style="margin-top:10px"><div class="tile"><b>مكتب العقود</b><span class="na">لا توجد عقود مرفوعة</span></div><div class="tile"><b>سجل الملكية الفكرية</b><span class="na">فارغ</span></div><div class="tile"><b>الرادار القانوني</b><span class="na">لا توجد مستجدات مسجلة</span></div></div>
+<p class="na" style="font-size:12px">تنبيه ثابت: ألكسندر يجهز مسودات وتحليلات، وليس بديلًا عن محامٍ مرخص. لا توقيع ولا تقديم شكاوى ولا مراسلات خارجية.</p></div>
+
+<h2>9. Agent Excellence Center <span class="tag">تصميم واجهة — غير منفذ</span></h2>
+<div class="rz"><span class="demo">بيانات توضيحية</span><h4>🧠 مركز تميّز الوكلاء</h4>
+<table><tr><th>العضو</th><th>خط الأساس</th><th>آخر اختبار</th><th>الأخطاء المتكررة</th><th>خطة التطوير</th><th>التقييم الأسبوعي</th></tr>
+<tr><td>مايكل</td><td class="na">غير مسجل</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">تقييم غير مكتمل</td></tr>
+<tr><td>جنيفر</td><td class="na">غير مسجل</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">تقييم غير مكتمل</td></tr>
+<tr><td>كرستينا</td><td class="na">غير مسجل</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">تقييم غير مكتمل</td></tr>
+<tr><td>ماثيو</td><td class="na">غير مسجل</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">تقييم غير مكتمل</td></tr>
+<tr><td>إليزابيث</td><td class="na">غير مسجل</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">تقييم غير مكتمل</td></tr></table>
+<div class="row" style="margin-top:10px"><div class="tile"><b>بنك الاختبارات</b><span class="na">0 اختبار معتمد</span></div><div class="tile"><b>تعديلات تعليمات تنتظر اعتمادك</b><span class="na">0</span></div><div class="tile"><b>التكلفة/التوكنز</b><span class="na">غير متوفر — لا يوجد قياس</span></div><div class="tile"><b>مصفوفة النماذج</b><span class="na">مسودة</span></div></div>
+<p class="na" style="font-size:12px">قاعدة: لا تُعرض درجة إجمالية بدون أدلة. فيكتوريا تقترح، وستيفن يعتمد أي تغيير على تعليمات الأعضاء.</p></div>
+
+<h2>10. Agent Passport <span class="tag">نموذج</span></h2>
+<div class="rz" style="max-width:560px"><div style="display:flex;gap:14px"><img id="pp" style="width:110px;height:146px;object-fit:cover;border-radius:12px;background:#222"><div style="flex:1">
+<div style="font-size:11px;color:#b8913f;letter-spacing:1px">KHALFAN TEAM · AGENT PASSPORT</div><div style="font-size:20px;font-weight:700">ألكسندر خلفان</div><div class="na">006 · Chief Legal Officer · الإصدار v0.1-مسودة</div>
+<table style="margin-top:6px"><tr><td>مستوى التشغيل</td><td>1 — معرّف بالتعليمات</td></tr><tr><td>الأدوات المختبرة</td><td class="na">لا يوجد</td></tr><tr><td>الصلاحيات</td><td>قراءة ومسودات فقط</td></tr><tr><td>الاختبارات</td><td class="na">0/12 منفذة</td></tr><tr><td>تاريخ التفعيل</td><td class="na">غير مفعّل</td></tr><tr><td>آخر مراجعة</td><td>8 ديسمبر 2026 (إنشاء المسودة)</td></tr></table></div></div></div>
+<p class="cap">الأداة: محرك شخصيات المجلس (Three.js r160) يُرسم في المتصفح. القيود: ليست صورًا مولدة بالذكاء الاصطناعي ولا ملفات بطبقات؛ ملف المصدر القابل للتحرير هو كود الشخصيات نفسه (موجود في فرع المراجعة).</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??0.85,metalness:o.m??0,emissive:o.e??0x000000,emissiveIntensity:o.ei??1,transparent:!!o.t,opacity:o.t??1,side:o.side??THREE.FrontSide,map:o.map??null});
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const cyl=(rt,rb,h,m,s=24)=>new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);
+const sph=(r,m,s=24)=>new THREE.Mesh(new THREE.SphereGeometry(r,s,Math.max(10,s*0.75|0)),m);
+const cap=(r,l,m)=>new THREE.Mesh(new THREE.CapsuleGeometry(r,l,8,16),m);
+const at=(o,x,y,z)=>(o.position.set(x,y,z),o);
+function rbox(w,h,d,r,m){ // صندوق بحواف دائرية بسيطة
+  const s=new THREE.Shape(); const x=-w/2,y=-d/2;
+  s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+d-r); s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);
+  s.lineTo(x+r,y+d); s.quadraticCurveTo(x,y+d,x,y+d-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:Math.min(r,h/3),bevelSize:Math.min(r,h/3),bevelSegments:3});
+  g.rotateX(-Math.PI/2); g.translate(0,-h/2,0); return new THREE.Mesh(g,m);
+}
+function canvasTex(w,h,draw,rep){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rep[0],rep[1]); } return t;
+}
+function signTex(text,bg,fg,w=1024,h=256,size=110){
+  return canvasTex(w,h,(g)=>{ g.fillStyle=bg; g.fillRect(0,0,w,h); g.strokeStyle=fg; g.lineWidth=10; g.strokeRect(14,14,w-28,h-28);
+    g.fillStyle=fg; g.font=`700 ${size}px "IBM Plex Sans Arabic", sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.direction='rtl'; g.fillText(text,w/2,h/2+6); });
+}
+function omaniFabric(main='#9e2b25'){ // نقشة السدو العُمانية للمساند والسجاد
+  return canvasTex(512,512,(g,w,h)=>{
+    g.fillStyle=main; g.fillRect(0,0,w,h);
+    const bands=[['#1d1714',22],['#f3ead8',8],['#d9a441',12],['#f3ead8',8],['#1d1714',22]];
+    for(let row=0;row<3;row++){ let y=40+row*170; for(const [c,hh] of bands){ g.fillStyle=c; g.fillRect(0,y,w,hh); y+=hh; } }
+    g.fillStyle='#f3ead8'; for(let row=0;row<3;row++) for(let x=0;x<w;x+=32){ const y=100+row*170; g.beginPath(); g.moveTo(x,y); g.lineTo(x+16,y-14); g.lineTo(x+32,y); g.lineTo(x+16,y+14); g.fill(); }
+  });
+}
+const woodM=mat(0x9a6a40,{r:.55}), woodD=mat(0x5a3820,{r:.6}), brass=mat(0xc9963a,{m:.8,r:.3}), silverM=mat(0xc8ccd2,{m:.6,r:.35});
+function screenTex(accent,title){
+  return canvasTex(512,320,(g,w,h)=>{ g.fillStyle='#f7f4ee'; g.fillRect(0,0,w,h); g.fillStyle=accent; g.fillRect(0,0,w,46);
+    g.fillStyle='#fff'; g.font='700 26px "IBM Plex Sans Arabic"'; g.textAlign='right'; g.direction='rtl'; g.fillText(title,w-18,32);
+    g.fillStyle='rgba(0,0,0,.08)'; for(let i=0;i<4;i++) g.fillRect(w-18-300,70+i*52,300,30);
+    g.fillStyle=accent; g.globalAlpha=.75; for(let i=0;i<4;i++) g.fillRect(w-18-300,70+i*52,90+((i*71)%200),30);
+    g.globalAlpha=1; g.fillStyle=accent; g.beginPath(); g.arc(90,170,62,0,Math.PI*1.4); g.lineTo(90,170); g.fill(); });
+}
+function laptop(parent,x,y,z,rotY,accent,title){
+  const g=new THREE.Group(); const base=rbox(0.78,0.035,0.54,0.03,silverM); at(base,0,0.02,0); g.add(base);
+  const kb=box(0.66,0.005,0.26,mat(0x2a2a2a)); at(kb,0,0.04,-0.04); g.add(kb);
+  const lid=new THREE.Group(); at(lid,0,0.04,-0.26); lid.rotation.x=-0.28; g.add(lid);
+  const shell=rbox(0.78,0.025,0.5,0.03,silverM); shell.rotation.x=Math.PI/2; at(shell,0,0.25,-0.01); lid.add(shell);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.43),new THREE.MeshBasicMaterial({map:screenTex(accent,title)})); at(scr,0,0.25,0.005); lid.add(scr);
+  g.position.set(x,y,z); g.rotation.y=rotY; parent.add(g); return g;
+}
+function plant(parent,x,y,z,s=1){
+  const g=new THREE.Group(); const pot=cyl(0.09,0.07,0.16,mat(0xf3ead8),16); at(pot,0,0.08,0); g.add(pot);
+  for(let i=0;i<6;i++){ const l=sph(0.07,mat(0x4f7a4a,{r:.8}),10); l.scale.set(0.6,1.4,0.6); at(l,Math.cos(i)*0.05,0.24,Math.sin(i)*0.05); l.rotation.z=Math.cos(i)*0.4; l.rotation.x=Math.sin(i)*0.4; g.add(l); }
+  g.scale.setScalar(s); g.position.set(x,y,z); parent.add(g);
+}
+function mug(parent,x,y,z,c){ const m=cyl(0.06,0.055,0.12,mat(c),16); at(m,x,y+0.06,z); parent.add(m); const h=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.012,6,12),mat(c)); at(h,x+0.07,y+0.06,z); parent.add(h); }
+const sadu=omaniFabric(), cushM=new THREE.MeshStandardMaterial({map:sadu,roughness:1}), pillowM=mat(0xd9a441,{r:1});
+function floorSeat(parent,x,z,len,rotY,depth=0.95){
+  const g=new THREE.Group();
+  const base=rbox(len,0.24,depth,0.08,cushM); at(base,0,0.12,0); g.add(base);
+  const bk=rbox(len,0.22,0.6,0.08,cushM); bk.rotation.x=Math.PI/2-0.18; at(bk,0,0.5,-depth/2+0.12); g.add(bk);
+  return (g.position.set(x,0,z), g.rotation.y=rotY, parent.add(g), g);
+}
+function armPillow(parent,x,z,rotY){ const p=cyl(0.16,0.16,0.6,new THREE.MeshStandardMaterial({map:sadu,roughness:1}),16); p.rotation.z=Math.PI/2; const g=new THREE.Group(); g.add(p); at(p,0,0.38,0); g.position.set(x,0,z); g.rotation.y=rotY; parent.add(g); }
+function kummaTex(accent,second){
+  return canvasTex(1024,160,(g,w,h)=>{ g.fillStyle='#f8f3ea'; g.fillRect(0,0,w,h);
+    g.fillStyle=accent; g.fillRect(0,h-16,w,10);
+    for(let row=0;row<3;row++){ const y=24+row*42; for(let x=0;x<w;x+=28){ g.fillStyle=row===1?second:accent; g.beginPath(); g.moveTo(x,y); g.lineTo(x+14,y+12); g.lineTo(x+28,y); g.lineTo(x+14,y-12); g.closePath(); g.fill();
+      g.fillStyle='#f8f3ea'; g.beginPath(); g.arc(x+14,y,3.5,0,7); g.fill(); } }
+    g.fillStyle=second; for(let x=0;x<w;x+=14){ g.beginPath(); g.arc(x+7,138,3,0,7); g.fill(); } });
+}
+function kummaTopTex(accent){ return canvasTex(256,256,(g,w,h)=>{ g.fillStyle='#f8f3ea'; g.fillRect(0,0,w,h); g.strokeStyle=accent; g.lineWidth=5;
+  for(let r=20;r<128;r+=22){ g.beginPath(); g.arc(128,128,r,0,7); g.stroke(); } for(let a=0;a<16;a++){ g.beginPath(); g.moveTo(128,128); g.lineTo(128+Math.cos(a/16*6.283)*120,128+Math.sin(a/16*6.283)*120); g.stroke(); } }); }
+function massarTex(){ return canvasTex(512,256,(g,w,h)=>{ g.fillStyle='#f4ead6'; g.fillRect(0,0,w,h);
+  const cs=['#c9566b','#5a8fb0','#d99a3d','#7aa36a','#9b6bb0'];
+  for(let i=0;i<60;i++){ const x=(i*97)%w, y=(i*53)%h, c=cs[i%5]; g.fillStyle=c; g.beginPath(); g.ellipse(x,y,16,9,(i%7)*0.6,0,7); g.fill(); g.strokeStyle=c; g.lineWidth=3; g.beginPath(); g.arc(x+12,y-6,9,0,4); g.stroke(); }
+  g.strokeStyle='#c9566b'; g.lineWidth=4; for(let y=8;y<h;y+=64){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); } },[2,1]); }
+function stripeTex(base,line){ return canvasTex(256,256,(g,w,h)=>{ g.fillStyle=base; g.fillRect(0,0,w,h); g.fillStyle=line; for(let x=0;x<w;x+=16) g.fillRect(x,0,4,h); },[3,2]); }
+
+function eye(head,x,y,iris,size=1,lashes=false){
+  const g=new THREE.Group(); const z=Math.sqrt(Math.max(0,R*R-x*x-y*y))-0.02;
+  const wht=sph(0.105*size,mat(0xffffff,{r:.25})); wht.scale.set(0.95,1.12,0.55); g.add(wht);
+  const ir=new THREE.Mesh(new THREE.CircleGeometry(0.068*size,24),mat(iris,{r:.3})); at(ir,0,-0.005,0.06*size); g.add(ir);
+  const pu=new THREE.Mesh(new THREE.CircleGeometry(0.035*size,20),mat(0x0d0a08,{r:.2})); at(pu,0,-0.005,0.062*size); g.add(pu);
+  const hl=new THREE.Mesh(new THREE.CircleGeometry(0.018*size,12),new THREE.MeshBasicMaterial({color:0xffffff})); at(hl,0.022*size,0.025*size,0.064*size); g.add(hl);
+  if(lashes){ const l=cap(0.012,0.16*size,mat(0x1a1210)); l.rotation.z=Math.PI/2; at(l,0,0.095*size,0.035); g.add(l);
+    const tip=cap(0.01,0.05,mat(0x1a1210)); tip.rotation.z=Math.PI/2+(x>0?-0.6:0.6); at(tip,(x>0?1:-1)*0.1*size,0.1*size,0.03); g.add(tip); }
+  g.position.set(x,y,z); g.rotation.y=Math.asin(x/R)*0.9; g.rotation.x=-Math.asin(y/R)*0.6; head.add(g);
+}
+function mouth(head,y,open=true,w=0.12){
+  const z=Math.sqrt(R*R-y*y)+0.004;
+  const s=new THREE.Shape(); s.moveTo(-w,0); s.quadraticCurveTo(0,open?-w*1.1:-w*0.55,w,0); s.quadraticCurveTo(0,open?-w*0.15:-w*0.3,-w,0);
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(s,12),new THREE.MeshBasicMaterial({color:open?0x6b2626:0x9a4a42})); at(m,0,y,z); m.rotation.x=-0.25; head.add(m);
+  if(open){ const t=new THREE.Shape(); t.moveTo(-w*0.8,-0.004); t.quadraticCurveTo(0,-w*0.32,w*0.8,-0.004); t.quadraticCurveTo(0,-w*0.12,-w*0.8,-0.004);
+    const te=new THREE.Mesh(new THREE.ShapeGeometry(t,10),new THREE.MeshBasicMaterial({color:0xffffff})); at(te,0,y,z+0.002); te.rotation.x=-0.25; head.add(te); }
+}
+function makeHead(o){
+  // o: skin, iris, brow, beard:'goatee'|'full'|null, hair, female, glasses, eyeSize, open
+  const head=new THREE.Group(); const skin=mat(o.skin,{r:.55});
+  const sk=sph(R,skin,32); sk.scale.set(1,1.06,0.98); head.add(sk);
+  const jaw=sph(R*0.82,skin,24); jaw.scale.set(1,0.8,0.95); at(jaw,0,-0.16,0.02); head.add(jaw);
+  const nose=sph(0.055,skin,16); nose.scale.set(0.95,0.9,1.15); at(nose,0,-0.05,R-0.005); head.add(nose);
+  if(!o.female){ [-1,1].forEach(s=>{ const e=sph(0.085,skin,14); e.scale.set(0.45,1,0.75); at(e,s*(R-0.01),-0.02,-0.02); head.add(e); }); }
+  const es=o.eyeSize||1;
+  eye(head,-0.15,0.04,o.iris,es,!!o.female); eye(head,0.15,0.04,o.iris,es,!!o.female);
+  const browM=mat(o.brow,{r:.8});
+  [-1,1].forEach(s=>{ const b=cap(o.female?0.014:0.026,0.13,browM); b.rotation.z=Math.PI/2+s*(o.female?0.12:0.08); const by=0.17+(o.female?0.02:0); at(b,s*0.15,by,Math.sqrt(R*R-0.15*0.15-by*by)+0.01); b.rotation.y=s*0.35; head.add(b); });
+  mouth(head,-0.19,o.open!==false,o.female?0.085:0.11);
+  if(o.female){ [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.CircleGeometry(0.06,16),new THREE.MeshBasicMaterial({color:0xf08c8c,transparent:true,opacity:.38})); const cx=s*0.23, cy=-0.08; at(c,cx,cy,Math.sqrt(R*R-cx*cx-cy*cy)+0.006); c.rotation.y=Math.asin(cx/R); head.add(c); }); }
+  if(o.hair){ const hm=mat(o.hair,{r:.9}); const hs=new THREE.Mesh(new THREE.SphereGeometry(R*1.03,32,16,Math.PI/2+1.05,Math.PI*2-2.1,0,1.75),hm); at(hs,0,0.02,-0.01); hs.scale.set(1,1.06,0.98); head.add(hs);
+    [-1,1].forEach(s=>{ const sb=box(0.05,0.16,0.08,hm); at(sb,s*(R-0.02),-0.06,0.1); head.add(sb); }); }
+  if(o.beard){ const bm=mat(o.hair||0x1a1410,{r:.9});
+    const jl=new THREE.Mesh(new THREE.TorusGeometry(R*0.86,o.beard==='full'?0.05:0.028,8,32,Math.PI),bm); jl.rotation.x=Math.PI/2+0.35; at(jl,0,-0.2,0.02); head.add(jl);
+    const go=sph(o.beard==='full'?0.09:0.065,bm,14); go.scale.set(1.1,1,0.7); at(go,0,-0.36,0.28); head.add(go);
+    const mu=cap(o.beard==='full'?0.028:0.02,0.12,bm); mu.rotation.z=Math.PI/2; at(mu,0,-0.125,R-0.01); head.add(mu);
+    if(o.beard==='full'){ const ch=sph(0.24,bm,16); ch.scale.set(1.2,0.55,0.7); at(ch,0,-0.32,0.16); head.add(ch); } }
+  if(o.glasses){ const gm=mat(0x1c1c1c,{r:.3}); [-1,1].forEach(s=>{ const r=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.016,8,24),gm); at(r,s*0.15,0.04,R+0.02); r.rotation.y=s*0.25; head.add(r);
+    const arm=box(0.012,0.012,0.36,gm); at(arm,s*0.27,0.06,0.2); head.add(arm); }); const br=cap(0.012,0.05,gm); br.rotation.z=Math.PI/2; at(br,0,0.06,R+0.03); head.add(br); }
+  return head;
+}
+function kumma(head,accent,second){
+  const side=new THREE.MeshStandardMaterial({map:kummaTex(accent,second),roughness:.85}); const top=new THREE.MeshStandardMaterial({map:kummaTopTex(accent),roughness:.85});
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(R*0.93,R*0.97,0.3,40,1,false),[side,top,top]); at(k,0,R*0.72,-0.02); k.rotation.x=-0.08; head.add(k);
+}
+function massar(head){
+  const t=massarTex(); const m=new THREE.MeshStandardMaterial({map:t,roughness:.9});
+  for(let i=0;i<3;i++){ const tor=new THREE.Mesh(new THREE.TorusGeometry(R*0.9-i*0.04,0.11-i*0.01,12,36),m); tor.rotation.x=Math.PI/2+0.12-i*0.05; tor.rotation.z=i*0.4; at(tor,0,R*0.55+i*0.11,-0.03); head.add(tor); }
+  const dome=sph(R*0.88,m,28); dome.scale.set(1,0.55,1); at(dome,0,R*0.82,-0.04); head.add(dome);
+  const tail=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.25,12),m); tail.rotation.z=-1.1; at(tail,R*0.95,R*0.7,-0.05); head.add(tail);
+}
+function hijab(head,color,drape=false){
+  const m=mat(color,{r:.9,side:THREE.DoubleSide}); const Rh=R*1.1;
+  const shell=new THREE.Mesh(new THREE.SphereGeometry(Rh,40,28,Math.PI/2+0.95,Math.PI*2-1.9,0,Math.PI*0.82),m); shell.scale.set(1,1.06,1); at(shell,0,0.0,-0.02); head.add(shell);
+  const topc=new THREE.Mesh(new THREE.SphereGeometry(Rh,40,12,0,Math.PI*2,0,0.82),m); topc.scale.set(1,1.06,1); at(topc,0,0.0,-0.02); head.add(topc);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R*0.93,0.03,8,40,Math.PI*1.2),m); rim.rotation.z=-Math.PI*0.1; at(rim,0,0.02,R*0.42); rim.scale.set(1,1.14,1); rim.rotation.x=-0.05; head.add(rim);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.3,drape?0.62:0.48,drape?0.75:0.55,32,1,true),m); at(neck,0,-R-0.18-(drape?0.12:0),0); head.add(neck);
+  const chin=sph(0.3,m,24); chin.scale.set(1.05,0.6,0.9); at(chin,0,-R-0.02,0.05); head.add(chin);
+}
+
+function robeGeo(seated,wide=0.52){
+  const pts = seated
+    ? [[0,0],[0.68,0],[0.74,0.12],[0.66,0.26],[0.48,0.38],[0.42,0.62],[0.44,0.86],[0.4,0.98],[0.24,1.08],[0.13,1.12],[0,1.12]]
+    : [[0,0.1],[wide,0.1],[wide-0.03,0.5],[0.43,1.05],[0.45,1.38],[0.41,1.55],[0.24,1.66],[0.13,1.7],[0,1.7]];
+  const g=new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),48); g.scale(seated?1.15:1,1,seated?0.98:0.8); return g;
+}
+function arms(g,sy,sleeveM,skin,o={}){
+  const hm=mat(skin,{r:.55});
+  [-1,1].forEach(s=>{ const pivot=new THREE.Group(); at(pivot,s*0.44,sy-0.1,0); g.add(pivot);
+    const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.12,o.wide?0.24:0.15,0.78,20),sleeveM); at(sl,0,-0.39,0); pivot.add(sl);
+    if(o.trim){ const t=new THREE.Mesh(new THREE.TorusGeometry(o.wide?0.235:0.145,0.018,6,24),o.trim); t.rotation.x=Math.PI/2; at(t,0,-0.77,0); pivot.add(t); }
+    const hand=sph(0.1,hm,16); hand.scale.set(0.8,1.1,0.65); at(hand,0,-0.86,0.01); pivot.add(hand);
+    const th=cap(0.03,0.06,hm); th.rotation.z=s*0.5; at(th,-s*0.06,-0.82,0.05); pivot.add(th);
+    pivot.rotation.z=s*(o.spread??0.1); pivot.rotation.x=o.forward??0;
+    if(s===1) g.userData.rArm=pivot; else g.userData.lArm=pivot; });
+}
+function sandals(g,skin){
+  const sm=mat(skin,{r:.55}), blk=mat(0x1a1a1a,{r:.5});
+  [-1,1].forEach(s=>{ const sole=rbox(0.2,0.05,0.42,0.06,blk); at(sole,s*0.15,0.025,0.16); g.add(sole);
+    const ft=cap(0.07,0.2,sm); ft.rotation.x=Math.PI/2; at(ft,s*0.15,0.09,0.17); g.add(ft);
+    const st=new THREE.Mesh(new THREE.TorusGeometry(0.08,0.022,6,16,Math.PI),blk); st.rotation.y=Math.PI/2; at(st,s*0.15,0.08,0.2); g.add(st); st.rotation.z=0; });
+}
+function omaniRobe(g,seated,color,trimColor,skin){
+  const rm=mat(color,{r:.8}); const robe=new THREE.Mesh(robeGeo(seated),rm); g.add(robe);
+  const sy=seated?0.98:1.55; const tm=mat(trimColor,{r:.6});
+  const col=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.016,8,24),tm); col.rotation.x=Math.PI/2; at(col,0,sy+0.12,0.01); g.add(col);
+  [-1,1].forEach(s=>{ const ln=box(0.014,0.48,0.012,tm); at(ln,s*0.035,sy-0.2,(seated?0.43:0.35)+0.012); ln.rotation.x=-0.07; g.add(ln); });
+  const bt=box(0.084,0.014,0.012,tm); at(bt,0,sy-0.44,(seated?0.43:0.36)+0.012); g.add(bt);
+  const str=cyl(0.008,0.008,0.38,tm,6); at(str,0.08,sy-0.04,0.33); str.rotation.z=0.12; g.add(str);
+  const tas=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.12,10),tm); tas.rotation.x=Math.PI; at(tas,0.1,sy-0.27,0.34); g.add(tas);
+  arms(g,sy,rm,skin,{trim:tm, forward:seated?-0.55:0, spread:seated?0.18:0.1});
+  if(!seated){ const ht=new THREE.Mesh(new THREE.TorusGeometry(0.515,0.012,6,48),tm); ht.rotation.x=Math.PI/2; ht.scale.set(1,0.8,1); at(ht,0,0.14,0); g.add(ht); }
+  return sy;
+}
+function neckAndHead(g,sy,skin,headOpts){
+  const nk=cyl(0.12,0.13,0.2,mat(skin,{r:.55}),16); at(nk,0,sy+0.12,0); g.add(nk);
+  const head=makeHead(headOpts); at(head,0,sy+0.2+R*0.95,0.02); g.add(head); g.userData.head=head; return head;
+}
+
+function makeCharacter(id,seated=false){
+  const g=new THREE.Group(); const body=new THREE.Group(); g.add(body); g.userData.body=body;
+  let head;
+  if(id==='steven'){ const sk=0xc98f63;
+    if(!seated) sandals(body,sk);
+    const sy=omaniRobe(body,seated,0xfdfcf9,0x5a1f24,sk);
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x4a2c18,brow:0x1a1210,hair:0x1a1210,beard:'goatee'});
+    kumma(head,'#5a1f24','#b98a4a');
+  }
+  if(id==='michael'){ const sk=0xd8a97f;
+    if(!seated) sandals(body,sk);
+    const sy=omaniRobe(body,seated,0xe9eef4,0x1F4E79,sk);
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x3b2a1a,brow:0x2a1d14,hair:0x2a1d14,beard:null,glasses:true});
+    kumma(head,'#1F4E79','#6fa3d0');
+    if(!seated){ const drone=new THREE.Group(); const core=sph(0.16,mat(0xc8ccd2,{m:.7,r:.3})); drone.add(core);
+      const e1=sph(0.06,mat(0x4fc3f7,{e:0x4fc3f7,ei:2}),12); at(e1,0,0,0.14); drone.add(e1);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.025,6,24),mat(0x4fc3f7,{e:0x4fc3f7,ei:1})); ring.rotation.x=Math.PI/2; drone.add(ring);
+      at(drone,0.9,2.5,0.3); g.add(drone); g.userData.drone=drone; }
+  }
+  if(id==='matthew'){ const sk=0xb98058;
+    if(!seated) sandals(body,sk);
+    const sy=omaniRobe(body,seated,0xfbfaf7,0xd8d2c4,sk);
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x3a2516,brow:0x1a1210,hair:0x1a1210,beard:'full',open:false});
+    massar(head);
+    // حزام وخنجر فضي
+    const by=seated?0.62:1.0; const belt=new THREE.Mesh(new THREE.TorusGeometry(seated?0.47:0.455,0.045,8,40),silverM); belt.rotation.x=Math.PI/2; belt.scale.set(seated?1.15:1,seated?0.98:0.8,1); at(belt,0,by,0); body.add(belt);
+    const kh=new THREE.Group(); const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,-0.2,0),new THREE.Vector3(0.04,-0.36,0),new THREE.Vector3(0.16,-0.46,0),new THREE.Vector3(0.27,-0.4,0)]);
+    const sheath=new THREE.Mesh(new THREE.TubeGeometry(curve,24,0.05,10,false),silverM); kh.add(sheath);
+    const tip=sph(0.055,silverM,12); at(tip,0.27,-0.4,0); kh.add(tip);
+    const grip=cyl(0.035,0.04,0.18,silverM,12); at(grip,0,0.1,0); kh.add(grip);
+    const hilt=rbox(0.17,0.05,0.07,0.02,silverM); hilt.rotation.x=Math.PI/2; at(hilt,0,0.21,0); kh.add(hilt);
+    at(kh,-0.05,by+0.02,seated?0.5:0.4); kh.rotation.y=0.1; body.add(kh);
+  }
+  if(id==='jennifer'){ const sk=0xf0c9a8; const shirtM=new THREE.MeshStandardMaterial({map:stripeTex('#e2cfae','#f6eedf'),roughness:.85}); const pantM=mat(0x2b211c,{r:.8});
+    let sy;
+    if(!seated){
+      [-1,1].forEach(s=>{ const leg=cyl(0.17,0.22,1.0,pantM,24); at(leg,s*0.15,0.55,0); body.add(leg); const shoe=rbox(0.2,0.12,0.36,0.05,mat(0xe7d9c0)); at(shoe,s*0.15,0.06,0.07); body.add(shoe); });
+      const torso=new THREE.Mesh(new THREE.LatheGeometry([[0,0.92],[0.42,0.92],[0.4,1.15],[0.42,1.42],[0.38,1.55],[0.2,1.64],[0,1.66]].map(([x,y])=>new THREE.Vector2(x,y)),40),shirtM); torso.scale.set(1,1,0.8); body.add(torso);
+      sy=1.55;
+    } else {
+      const lap=new THREE.Mesh(robeGeo(true),pantM); lap.scale.set(1,0.38,1); body.add(lap);
+      const torso=new THREE.Mesh(new THREE.LatheGeometry([[0,0.3],[0.44,0.3],[0.4,0.6],[0.42,0.85],[0.38,0.98],[0.2,1.07],[0,1.09]].map(([x,y])=>new THREE.Vector2(x,y)),40),shirtM); torso.scale.set(1,1,0.8); body.add(torso);
+      sy=0.98;
+    }
+    const inner=box(0.22,0.55,0.02,mat(0xd6bf98)); at(inner,0,sy-0.3,0.33); inner.rotation.x=-0.06; body.add(inner);
+    const neck=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.008,6,20,Math.PI),brass); neck.rotation.z=Math.PI; at(neck,0,sy-0.05,0.3); neck.rotation.x=-0.5; body.add(neck);
+    const pend=sph(0.025,brass,10); at(pend,0,sy-0.19,0.33); body.add(pend);
+    arms(body,sy,shirtM,sk,{trim:mat(0xf6eedf), forward:seated?-0.55:0, spread:0.12});
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x3f7fb5,brow:0x8a6a4a,female:true,eyeSize:1.18,open:false});
+    hijab(head,0xd6bf98,false);
+    const sg=new THREE.Group(); const wf=mat(0xf5f5f5,{r:.3}), lens=mat(0x5a3b2a,{r:.2});
+    [-1,1].forEach(s=>{ const fr=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,20),wf); fr.scale.set(1.25,0.85,1); at(fr,s*0.15,0,0); sg.add(fr); const ln=new THREE.Mesh(new THREE.CircleGeometry(0.1,20),lens); ln.scale.set(1.2,0.82,1); at(ln,s*0.15,0,-0.005); sg.add(ln); });
+    const brg=cap(0.015,0.05,wf); brg.rotation.z=Math.PI/2; sg.add(brg);
+    at(sg,0,R*0.95,R*0.45); sg.rotation.x=-0.9; head.add(sg);
+    if(!seated){ const cup=cyl(0.075,0.06,0.2,mat(0xb98a5a),18); const lid=cyl(0.08,0.08,0.03,mat(0xffffff),18); at(lid,0,0.11,0); cup.add(lid); const sl=cyl(0.078,0.068,0.07,mat(0xffffff),18); cup.add(sl);
+      at(cup,0,-0.95,0.06); body.userData.rArm.add(cup); body.userData.rArm.rotation.x=-0.5; }
+  }
+  if(id==='christina'){ const sk=0xe6b48c; const abM=mat(0x2F6B5A,{r:.75}); const trim=mat(0xd9a441,{r:.4,m:.3});
+    if(!seated){ const gown=new THREE.Mesh(new THREE.LatheGeometry([[0,0.02],[0.6,0.02],[0.55,0.5],[0.45,1.05],[0.45,1.38],[0.41,1.55],[0.24,1.66],[0.13,1.7],[0,1.7]].map(([x,y])=>new THREE.Vector2(x,y)),48),abM); gown.scale.set(1,1,0.82); body.add(gown);
+      const ht=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.02,6,48),trim); ht.rotation.x=Math.PI/2; ht.scale.set(1,0.82,1); at(ht,0,0.04,0); body.add(ht); }
+    else { const gown=new THREE.Mesh(robeGeo(true),abM); body.add(gown); }
+    const sy=seated?0.98:1.55;
+    const front=box(0.03,seated?0.8:1.45,0.012,trim); at(front,0,seated?0.6:0.8,(seated?0.5:0.42)); front.rotation.x=seated?0:-0.03; body.add(front);
+    arms(body,sy,abM,sk,{wide:true,trim, forward:seated?-0.55:-0.45, spread:seated?0.18:0.05});
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x5a3218,brow:0x2a1a12,female:true,eyeSize:1.22,open:true});
+    hijab(head,0x1f4a3e,true);
+    if(!seated){ const tab=rbox(0.42,0.02,0.56,0.03,mat(0x2a2a2a)); tab.rotation.x=Math.PI/2-0.3; at(tab,0,sy-0.62,0.42); body.add(tab);
+      const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.48),new THREE.MeshBasicMaterial({map:screenTex('#2F6B5A','تصميم')})); scr.rotation.x=-0.3; at(scr,0,sy-0.61,0.445); body.add(scr); }
+  }
+  if(id==='elizabeth'){ const sk=0xd9a07a; const abM=mat(0x7A2E3A,{r:.78}); const trim=mat(0xd9a441,{r:.4,m:.3});
+    if(!seated){ const gown=new THREE.Mesh(new THREE.LatheGeometry([[0,0.02],[0.58,0.02],[0.54,0.5],[0.45,1.05],[0.45,1.38],[0.41,1.55],[0.24,1.66],[0.13,1.7],[0,1.7]].map(([x,y])=>new THREE.Vector2(x,y)),48),abM); gown.scale.set(1,1,0.82); body.add(gown);
+      const ht=new THREE.Mesh(new THREE.TorusGeometry(0.58,0.02,6,48),trim); ht.rotation.x=Math.PI/2; ht.scale.set(1,0.82,1); at(ht,0,0.04,0); body.add(ht); }
+    else { const gown=new THREE.Mesh(robeGeo(true),abM); body.add(gown); }
+    const sy=seated?0.98:1.55;
+    [-1,1].forEach(s=>{ const ln=box(0.02,seated?0.7:1.3,0.012,trim); at(ln,s*0.06,seated?0.62:0.85,(seated?0.5:0.42)); body.add(ln); });
+    arms(body,sy,abM,sk,{wide:true,trim, forward:seated?-0.55:-0.45, spread:seated?0.18:0.05});
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x2e5a3a,brow:0x3a2416,female:true,eyeSize:1.15,open:false,glasses:true});
+    hijab(head,0xefe4cf,true);
+    if(!seated){ const book=new THREE.Group(); const cov=mat(0x1f3a5f,{r:.6}), pg=mat(0xf6efe0,{r:.9});
+      [-1,1].forEach(s=>{ const c=rbox(0.26,0.02,0.36,0.01,cov); c.rotation.z=s*0.18; at(c,s*0.13,0,0); book.add(c); const p=box(0.24,0.03,0.33,pg); p.rotation.z=s*0.18; at(p,s*0.12,0.02,0); book.add(p); });
+      book.rotation.x=Math.PI/2-0.35; at(book,0,sy-0.62,0.42); body.add(book); }
+  }
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(seated?0.85:0.65,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.2})); sh.rotation.x=-Math.PI/2; sh.position.y=0.015; g.add(sh);
+  g.userData.phase=Math.random()*6; g.userData.seated=seated;
+  g.traverse(o=>{ o.userData.id=id; });
+  return g;
+}
+
+/* ===== مسودة: شخصيات ألكسندر (006) وفيكتوريا (007) — للمراجعة فقط، غير مدمجة في المجلس ===== */
+function massar2(head,base,c1,c2,stripe){
+  const t=canvasTex(512,256,(g,w,h)=>{ g.fillStyle=base; g.fillRect(0,0,w,h);
+    for(let i=0;i<60;i++){ const x=(i*97)%w, y=(i*53)%h, c=i%2?c1:c2; g.fillStyle=c; g.beginPath(); g.ellipse(x,y,15,8,(i%7)*0.6,0,7); g.fill(); g.strokeStyle=c; g.lineWidth=3; g.beginPath(); g.arc(x+11,y-6,8,0,4); g.stroke(); }
+    g.strokeStyle=stripe; g.lineWidth=5; for(let y=8;y<h;y+=64){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); } },[2,1]);
+  const m=new THREE.MeshStandardMaterial({map:t,roughness:.9});
+  for(let i=0;i<3;i++){ const tor=new THREE.Mesh(new THREE.TorusGeometry(R*0.9-i*0.04,0.11-i*0.01,12,36),m); tor.rotation.x=Math.PI/2+0.12-i*0.05; tor.rotation.z=i*0.4; at(tor,0,R*0.55+i*0.11,-0.03); head.add(tor); }
+  const dome=sph(R*0.88,m,28); dome.scale.set(1,0.55,1); at(dome,0,R*0.82,-0.04); head.add(dome);
+  const tail=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.25,12),m); tail.rotation.z=-1.1; at(tail,R*0.95,R*0.7,-0.05); head.add(tail);
+}
+function folder(color,clip){ const g=new THREE.Group(); const c=rbox(0.4,0.04,0.52,0.02,mat(color,{r:.55})); g.add(c);
+  const p=box(0.36,0.02,0.48,mat(0xf6efe0,{r:.9})); at(p,0.01,0.03,0); g.add(p);
+  const cl=box(0.12,0.03,0.05,mat(clip,{m:.8,r:.3})); at(cl,0,0.05,-0.24); g.add(cl);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(0.26,0.08),new THREE.MeshBasicMaterial({map:signTex('عقود','#f6efe0','#1B2A41',512,160,90)})); lab.rotation.x=-Math.PI/2; at(lab,0,0.045,0.08); g.add(lab); return g; }
+function shayla(head,color,edge){ hijab(head,color,true);
+  const em=mat(edge,{r:.6}); const rim=new THREE.Mesh(new THREE.TorusGeometry(R*0.98,0.018,6,40,Math.PI*1.2),em); rim.rotation.z=-Math.PI*0.1; rim.scale.set(1,1.14,1); at(rim,0,0.02,R*0.46); head.add(rim); }
+function femaleGown(body,seated,color,trimColor,flare=0.58){
+  const abM=mat(color,{r:.78}), trim=mat(trimColor,{r:.45,m:.2});
+  if(!seated){ const gown=new THREE.Mesh(new THREE.LatheGeometry([[0,0.02],[flare,0.02],[flare-0.04,0.5],[0.45,1.05],[0.45,1.38],[0.41,1.55],[0.24,1.66],[0.13,1.7],[0,1.7]].map(([x,y])=>new THREE.Vector2(x,y)),48),abM); gown.scale.set(1,1,0.82); body.add(gown);
+    const ht=new THREE.Mesh(new THREE.TorusGeometry(flare,0.022,6,48),trim); ht.rotation.x=Math.PI/2; ht.scale.set(1,0.82,1); at(ht,0,0.04,0); body.add(ht); }
+  else body.add(new THREE.Mesh(robeGeo(true),abM));
+  return {abM,trim};
+}
+function makeVariant(v,seated=false){
+  const g=new THREE.Group(); const body=new THREE.Group(); g.add(body); let head;
+  if(v==='AK-01'||v==='AK-02'){ const sk=v==='AK-01'?0xc4895e:0xb67c52; if(!seated) sandals(body,sk);
+    const robe=v==='AK-01'?0xfdfcf9:0xf1e9d8, trimC=v==='AK-01'?0x1B2A41:0x3a3f47;
+    const sy=omaniRobe(body,seated,robe,trimC,sk);
+    if(v==='AK-02'){ // بشت كحلي داكن بحافة ذهبية خفيفة
+      const bm=mat(0x1B2A41,{r:.8,side:THREE.DoubleSide}), gm=mat(0xb8913f,{m:.6,r:.35});
+      const pts=seated?[[0.5,0.45],[0.52,0.98],[0.4,1.1],[0.22,1.15]]:[[0.58,0.15],[0.5,1.05],[0.5,1.42],[0.44,1.6],[0.25,1.7]];
+      const bisht=new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),48,Math.PI*0.62,Math.PI*1.76),bm); bisht.scale.set(1.04,1,seated?1:0.84); body.add(bisht);
+      [-1,1].forEach(s=>{ const e=box(0.03,seated?0.7:1.5,0.02,gm); at(e,s*0.2,seated?0.78:0.9,seated?0.42:0.37); e.rotation.x=-0.04; body.add(e); }); }
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x3a2516,brow:0x161010,hair:0x161010,beard:v==='AK-01'?'goatee':'full',open:false,glasses:v==='AK-01'});
+    if(v==='AK-01') massar2(head,'#e9ecf1','#1B2A41','#3a3f47','#1B2A41'); else massar2(head,'#3a3f47','#1B2A41','#b8913f','#1B2A41');
+    if(!seated){ const f=folder(0x1B2A41,0xb8913f); f.rotation.x=Math.PI/2-0.35; at(f,0,sy-0.62,0.43); body.add(f); }
+  }
+  if(v==='VK-01'||v==='VK-02'){ const sk=v==='VK-01'?0xd6a07c:0xe0ae88;
+    const main=v==='VK-01'?0x1F4D3A:0xEFE6D2, trimC=v==='VK-01'?0x6B5B8C:0x1F4D3A;
+    const {abM,trim}=femaleGown(body,seated,main,trimC);
+    const sy=seated?0.98:1.55;
+    if(v==='VK-02'){ const lm=mat(0x1F4D3A,{r:.8,side:THREE.DoubleSide}); const pts=seated?[[0.5,0.45],[0.5,0.98],[0.36,1.1]]:[[0.56,0.12],[0.48,1.05],[0.47,1.4],[0.4,1.58]]; const lahaf=new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x,y])=>new THREE.Vector2(x,y)),48,Math.PI*0.66,Math.PI*1.68),lm); lahaf.scale.set(1.04,1,seated?1:0.86); body.add(lahaf); }
+    [-1,1].forEach(s=>{ const ln=box(0.02,seated?0.7:1.3,0.012,trim); at(ln,s*0.06,seated?0.62:0.85,(seated?0.5:0.42)); body.add(ln); });
+    arms(body,sy,v==='VK-02'?mat(0x1F4D3A,{r:.8}):abM,sk,{wide:true,trim,forward:seated?-0.55:-0.45,spread:seated?0.18:0.05});
+    head=neckAndHead(body,sy,sk,{skin:sk,iris:0x3b2a1a,brow:0x2a1a12,female:true,eyeSize:1.18,open:v==='VK-01',glasses:v==='VK-02'});
+    if(v==='VK-01') shayla(head,0xEFE6D2,0x6B5B8C); else shayla(head,0x1F4D3A,0x6B5B8C);
+    if(!seated){ if(v==='VK-01'){ const tab=rbox(0.42,0.02,0.56,0.03,mat(0x2a2a2a)); tab.rotation.x=Math.PI/2-0.3; at(tab,0,sy-0.62,0.42); body.add(tab);
+        const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.48),new THREE.MeshBasicMaterial({map:screenTex('#1F4D3A','اختبار')})); scr.rotation.x=-0.3; at(scr,0,sy-0.61,0.445); body.add(scr); }
+      else { const orb=sph(0.13,mat(0x9d8ac8,{e:0x6B5B8C,ei:1.2,r:.2})); at(orb,0,sy-0.5,0.5); body.add(orb); const ring=new THREE.Mesh(new THREE.TorusGeometry(0.21,0.015,6,32),mat(0xb8913f,{m:.7,r:.3})); ring.rotation.x=1.2; at(ring,0,sy-0.5,0.5); body.add(ring); } }
+  }
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(seated?0.85:0.65,24),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.18})); sh.rotation.x=-Math.PI/2; sh.position.y=0.015; g.add(sh);
+  return g;
+}
+
+/* ===== المكاتب (مقترح) ===== */
+function legalChamber(){ const r=new THREE.Group(); const wood=mat(0x4a2e1c,{r:.55}), navy=mat(0x1B2A41,{r:.7}), gold=mat(0xb8913f,{m:.7,r:.3}), sand=mat(0xeadfc9,{r:.95});
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(9,6.6),mat(0x8a6a4a,{r:.9})); fl.rotation.x=-Math.PI/2; r.add(fl);
+  const rug=new THREE.Mesh(new THREE.PlaneGeometry(5,3.6),new THREE.MeshStandardMaterial({map:omaniFabric('#1B2A41'),roughness:1})); rug.rotation.x=-Math.PI/2; at(rug,0,0.01,0.6); r.add(rug);
+  const wb=box(9,3.2,0.2,sand); at(wb,0,1.6,-3.3); r.add(wb); const ws=box(0.2,3.2,6.6,sand); at(ws,-4.5,1.6,0); r.add(ws);
+  for(let i=0;i<2;i++){ const sh=box(3.4,2.6,0.45,wood); at(sh,-2.4+i*4.8,1.3,-3.0); r.add(sh);
+    for(let row=0;row<4;row++) for(let b=0;b<14;b++){ const bk=box(0.18,0.5,0.32,mat([0x1B2A41,0x5a1f24,0x3a3f47,0xb8913f][(b+row)%4],{r:.7})); at(bk,-2.4+i*4.8-1.45+b*0.21,0.4+row*0.62,-2.85); r.add(bk); } }
+  const dk=rbox(2.6,0.12,1.1,0.05,wood); at(dk,0,0.85,-0.6); r.add(dk); [[-1.15,-0.95],[1.15,-0.95],[-1.15,-0.25],[1.15,-0.25]].forEach(([x,z])=>{ const l=box(0.1,0.8,0.1,wood); at(l,x,0.42,z); r.add(l); });
+  const sc=new THREE.Group(); const post=cyl(0.03,0.04,0.55,gold,10); at(post,0,0.28,0); sc.add(post); const bar=box(0.5,0.02,0.02,gold); at(bar,0,0.55,0); sc.add(bar);
+  [-0.24,0.24].forEach(x=>{ const pan=cyl(0.1,0.06,0.03,gold,16); at(pan,x,0.38,0); sc.add(pan); }); const bs=cyl(0.12,0.14,0.04,gold,16); at(bs,0,0.02,0); sc.add(bs); at(sc,0.9,0.91,-0.7); r.add(sc);
+  for(let i=0;i<3;i++){ const f=folder(0x1B2A41,0xb8913f); at(f,-0.7+i*0.08,0.93+i*0.045,-0.55); f.rotation.y=0.1*i; r.add(f); }
+  const mon=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.3),new THREE.MeshBasicMaterial({map:canvasTex(768,416,(g,w,h)=>{ g.fillStyle='#0f1724'; g.fillRect(0,0,w,h); g.fillStyle='#b8913f'; g.font='700 34px sans-serif'; g.textAlign='right'; g.direction='rtl'; g.fillText('شاشة الامتثال — بيانات توضيحية',w-24,52);
+    ['مختبر التداول: مصفوفة تنظيمية','محل: امتثال الموردين','سجل الملكية الفكرية'].forEach((t,i)=>{ g.fillStyle='rgba(255,255,255,.08)'; g.fillRect(24,90+i*96,w-48,76); g.fillStyle='#e8e0cf'; g.font='28px sans-serif'; g.fillText(t,w-48,138+i*96); g.fillStyle='#8a93a3'; g.textAlign='left'; g.fillText('غير متوفر',48,138+i*96); g.textAlign='right'; }); })})); at(mon,-4.38,1.9,0.4); mon.rotation.y=Math.PI/2; r.add(mon);
+  const lamp=new THREE.PointLight(0xffc27a,10,9,1.6); at(lamp,0,2.6,0.5); r.add(lamp);
+  const lan=new THREE.Group(); const lb=cyl(0.16,0.2,0.1,gold,6); lan.add(lb); const lg=cyl(0.14,0.16,0.45,mat(0xffd27a,{e:0xffb347,ei:1.2}),6); at(lg,0,0.3,0); lan.add(lg); at(lan,3.6,0.05,-2.6); r.add(lan);
+  const ch=makeVariant('AK-01'); at(ch,0,0,0.4); ch.rotation.y=0; r.add(ch); return r; }
+function agentAcademy(){ const r=new THREE.Group(); const wood=mat(0x6b4a2c,{r:.55}), green=mat(0x1F4D3A,{r:.7}), purple=mat(0x6B5B8C,{r:.6}), sand=mat(0xeadfc9,{r:.95}), gold=mat(0xb8913f,{m:.7,r:.3});
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(9,6.6),mat(0x9a7a56,{r:.9})); fl.rotation.x=-Math.PI/2; r.add(fl);
+  const rug=new THREE.Mesh(new THREE.PlaneGeometry(5,3.6),new THREE.MeshStandardMaterial({map:omaniFabric('#1F4D3A'),roughness:1})); rug.rotation.x=-Math.PI/2; at(rug,0,0.01,0.6); r.add(rug);
+  const wb=box(9,3.2,0.2,sand); at(wb,0,1.6,-3.3); r.add(wb); const ws=box(0.2,3.2,6.6,sand); at(ws,4.5,1.6,0); r.add(ws);
+  const lbl=['خط الأساس','بنك الاختبارات','الأخطاء المتكررة'];
+  lbl.forEach((t,i)=>{ const p=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.3),new THREE.MeshBasicMaterial({map:canvasTex(640,380,(g,w,h)=>{ g.fillStyle='#0f1f19'; g.fillRect(0,0,w,h); g.fillStyle='#9d8ac8'; g.fillRect(0,0,w,8); g.fillStyle='#e8e0cf'; g.font='700 36px sans-serif'; g.textAlign='right'; g.direction='rtl'; g.fillText(t,w-24,64); g.fillStyle='#8a93a3'; g.font='30px sans-serif'; g.fillText('غير متوفر — لا توجد نتائج بعد',w-24,140); g.fillStyle='#b8913f'; g.font='22px sans-serif'; g.fillText('بيانات توضيحية',w-24,h-24); })}));
+    at(p,-2.7+i*2.7,1.9,-3.18); r.add(p); const fr=box(2.3,1.4,0.05,wood); at(fr,-2.7+i*2.7,1.9,-3.22); r.add(fr); });
+  const dk=rbox(3.0,0.12,1.1,0.05,wood); at(dk,0,0.85,-0.6); r.add(dk); [[-1.35,-0.95],[1.35,-0.95],[-1.35,-0.25],[1.35,-0.25]].forEach(([x,z])=>{ const l=box(0.1,0.8,0.1,wood); at(l,x,0.42,z); r.add(l); });
+  laptop(r,-0.6,0.91,-0.6,0,'#1F4D3A','تقييم الوكلاء'); laptop(r,0.6,0.91,-0.6,0,'#6B5B8C','مختبر البرومت');
+  const sh=box(0.45,2.4,3.0,wood); at(sh,4.2,1.2,0.2); r.add(sh); for(let row=0;row<4;row++) for(let b=0;b<12;b++){ const bk=box(0.3,0.45,0.18,[green,purple,gold,mat(0xefe6d2)][(b+row)%4]); at(bk,4.1,0.35+row*0.58,-1.0+b*0.21); r.add(bk); }
+  for(let i=0;i<3;i++){ const pod=cyl(0.35,0.35,0.06,green,24); at(pod,-3.2+i*0.9,0.03,2.1); r.add(pod); const orb=sph(0.12,mat(0x9d8ac8,{e:0x6B5B8C,ei:0.6})); at(orb,-3.2+i*0.9,0.5,2.1); r.add(orb); }
+  const lamp=new THREE.PointLight(0xffd9a0,10,9,1.6); at(lamp,0,2.6,0.5); r.add(lamp);
+  plant(r,3.6,0,2.6,2.4);
+  const ch=makeVariant('VK-01'); at(ch,0,0,0.4); r.add(ch); return r; }
+function seatScene(){ const r=new THREE.Group(); const S=3.3; floorSeat(r,0,-S,2*S+0.95,0); floorSeat(r,-S,0,2*S-0.95,Math.PI/2); floorSeat(r,S,0,2*S-0.95,-Math.PI/2); floorSeat(r,0,S,2*S+0.95,Math.PI);
+  const tb=rbox(2.0,0.1,2.0,0.06,woodM); at(tb,0,0.4,0); r.add(tb);
+  const SE={ steven:[0,-S+0.05], michael:[-S+0.05,-1.1], jennifer:[-S+0.05,1.1], christina:[S-0.05,-1.1], matthew:[S-0.05,1.1], elizabeth:[0,S-0.05] };
+  for(const [id,[x,z]] of Object.entries(SE)){ const c=makeCharacter(id,true); c.position.set(x,0.2,z); c.rotation.y=Math.atan2(-x,-z); r.add(c); }
+  [['AK-01',-1.8],['VK-01',1.8]].forEach(([v,x])=>{ const z=S-0.05; const c=makeVariant(v,true); c.position.set(x,0.2,z); c.rotation.y=Math.atan2(-x,-z); r.add(c);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(0.75,0.85,40),new THREE.MeshBasicMaterial({color:v==='AK-01'?0x4a78c2:0x9d8ac8,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; at(ring,x,0.3,z); r.add(ring); });
+  return r; }
+
+/* ===== الرندر إلى صور ===== */
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); renderer.setPixelRatio(1); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping;
+function lights(s,bright=1){ s.add(new THREE.HemisphereLight(0xfff4e0,0x6b4a2c,1.3*bright)); const d=new THREE.DirectionalLight(0xffffff,1.6*bright); d.position.set(3,6,5); s.add(d); const f=new THREE.DirectionalLight(0xffe0b0,0.6*bright); f.position.set(-4,3,-2); s.add(f); }
+function shot(obj,{w=360,h=480,pos,target,bg=null,fov=30}){ renderer.setSize(w,h,false); const s=new THREE.Scene(); if(bg!==null) s.background=new THREE.Color(bg); lights(s); s.add(obj);
+  const cam=new THREE.PerspectiveCamera(fov,w/h,0.1,100); cam.position.set(...pos); cam.lookAt(...target); renderer.render(s,cam); s.remove(obj); return renderer.domElement.toDataURL('image/png'); }
+const ANG=a=>[Math.sin(a),Math.cos(a)];
+function charShots(v){ const out={}; const o=makeVariant(v);
+  const [s0,c0]=ANG(0), [s1,c1]=ANG(0.7);
+  out.full_front=shot(o,{pos:[s0*7.2,1.6,c0*7.2],target:[0,1.25,0]}); out.full_34=shot(o,{pos:[s1*7.2,1.6,c1*7.2],target:[0,1.25,0]});
+  out.close_front=shot(o,{pos:[s0*2.6,2.55,c0*2.6],target:[0,2.3,0]}); out.close_34=shot(o,{pos:[s1*2.6,2.55,c1*2.6],target:[0,2.3,0]}); return out; }
+window.__build=function(){ const R={chars:{},team:null,offices:{},seats:null};
+  for(const v of ['AK-01','AK-02','VK-01','VK-02']) R.chars[v]=charShots(v);
+  const team=new THREE.Group(); ['michael','jennifer','steven','elizabeth','christina','matthew'].forEach((id,i)=>{ const c=makeCharacter(id); c.position.set(-6.25+i*1.6,0,0); team.add(c); });
+  [['AK-01',3.35],['VK-01',4.95]].forEach(([v,x])=>{ const c=makeVariant(v); c.position.set(x,0,0); team.add(c); });
+  team.children.forEach(c=>{ c.traverse(o=>{ if(o.userData&&o.userData.drone) o.visible=false; }); }); team.children.forEach(c=>{ if(c.userData.drone) c.userData.drone.visible=false; });
+  R.team=shot(team,{w:1280,h:440,pos:[0,2.2,15],target:[0,1.2,0],fov:34});
+  R.offices.alex=shot(legalChamber(),{w:960,h:620,pos:[3.2,4.6,7.6],target:[-0.4,1.0,-0.6],bg:0x2a1f17,fov:42});
+  R.offices.vic=shot(agentAcademy(),{w:960,h:620,pos:[-3.2,4.6,7.6],target:[0.4,1.0,-0.6],bg:0x1a221d,fov:42});
+  R.seats=shot(seatScene(),{w:960,h:620,pos:[0,8.5,9.5],target:[0,0.4,0.6],bg:0x3a2a1e,fov:40});
+  return R; };
+
+const st=document.getElementById('status');
+try{ const R=__build(); const $=id=>document.getElementById(id);
+  $('team').src=R.team; $('o_alex').src=R.offices.alex; $('o_vic').src=R.offices.vic; $('seats').src=R.seats;
+  const NAMES={'AK-01':'المستشار الهادئ','AK-02':'المحامي الرسمي (بشت)','VK-01':'مدربة الوكلاء','VK-02':'مهندسة الأكاديمية'};
+  const block=v=>`<div class="card opt"><h3><span class="id">${v}</span> — ${NAMES[v]}</h3><div class="grid g4">${[['full_front','كاملة · أمامية'],['full_34','كاملة · ثلاثة أرباع'],['close_front','قريبة · أمامية'],['close_34','قريبة · ثلاثة أرباع']].map(([k,l])=>`<div><img class="shot" src="${R.chars[v][k]}"><div class="cap">${l}</div></div>`).join('')}</div></div>`;
+  $('alex').innerHTML=block('AK-01')+'<div style="height:10px"></div>'+block('AK-02'); $('vic').innerHTML=block('VK-01')+'<div style="height:10px"></div>'+block('VK-02');
+  $('cmp').innerHTML=['AK-01','AK-02','VK-01','VK-02'].map(v=>`<div class="${v==='AK-02'||v==='VK-01'?'card pick':'card'}"><img class="shot" src="${R.chars[v].full_34}"><div class="cap"><b>${v}</b>${v==='AK-02'||v==='VK-01'?' — مرشح':''}</div></div>`).join('');
+  $('mc_a').src=R.chars['AK-02'].close_front; $('mc_v').src=R.chars['VK-01'].close_front; $('pp').src=R.chars['AK-02'].close_34;
+  st.textContent='✓ رُسمت كل المعاينات'; window.__ok=true;
+}catch(e){ st.textContent='تعذر الرسم: '+e.message; console.error(e); window.__err=String(e.stack||e); }
+</script></body></html>
